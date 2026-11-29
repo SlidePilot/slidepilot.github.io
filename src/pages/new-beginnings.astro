@@ -1,18 +1,20 @@
 ---
 // Unlisted letter: only reachable via its direct link, not linked anywhere on the site.
 import Base from '../layouts/Base.astro';
+import '../styles/page.css';
 import { APP_STORE_URL, CONTACT_EMAIL } from '../config';
 
 const title = 'A message from SlidePilot’s developer';
 ---
 <Base locale="en" page="new-beginnings" title={`${title} – SlidePilot`} description="SlidePilot 2.0 is here: a note on what changes, what stays the same and how to support SlidePilot." unlisted>
-  <article class="letter container">
-    <header>
-      <p class="kicker">SlidePilot 2.0</p>
+  <article class="sp-page">
+   <div class="wrap">
+    <header class="sp-page__head">
+      <p class="t-label">SlidePilot 2.0</p>
       <h1>{title}</h1>
     </header>
 
-    <div class="prose">
+    <div class="sp-prose">
       <p>Since its release in 2019, SlidePilot has been used by students, academics and professionals all over the world. Throughout the years I’ve received many messages on how people use SlidePilot in their daily work, which has made me very happy and which I am very grateful for.</p>
 
       <p>I never expected SlidePilot to be used by so many people from so many places. SlidePilot didn’t receive any major updates in the past years. So I wanted to give SlidePilot a fresh start, so that it can be a useful tool for many more people and many more years in the future.</p>
@@ -38,28 +40,11 @@ const title = 'A message from SlidePilot’s developer';
 
       <p class="signoff">All the best<br /><span class="signature">Pascal</span></p>
     </div>
+   </div>
   </article>
 </Base>
 
 <style>
-  .letter { max-width: 700px; padding-top: 140px; padding-bottom: 80px; }
-  header { margin-bottom: 44px; padding-bottom: 32px; border-bottom: 1px solid var(--border); }
-  .kicker { color: var(--blue); font-size: 14px; font-weight: 600; letter-spacing: .02em; margin-bottom: 14px; }
-  h1 { font-size: clamp(32px, 5vw, 46px); line-height: 1.1; font-weight: 680; letter-spacing: -.03em; color: var(--text); text-wrap: balance; }
-
-  .prose { color: var(--text-2); font-size: 17.5px; line-height: 1.8; }
-  .prose p, .prose ul { margin: 0 0 22px; }
-  .prose ul { padding-left: 22px; }
-  .prose li { margin-bottom: 8px; }
-  .prose li::marker { color: var(--blue); }
-  .prose strong { color: var(--text); font-weight: 600; }
-  .prose a { color: var(--text); text-decoration: underline; text-decoration-color: rgba(61,168,255,.6); text-underline-offset: 3px; word-break: break-word; transition: text-decoration-color .2s; }
-  .prose a:hover { text-decoration-color: var(--blue); }
-  .signoff { margin-top: 36px; }
-  .signature { display: inline-block; margin-top: 6px; color: var(--text); font-size: 22px; font-weight: 600; letter-spacing: -.02em; }
-
-  @media (max-width: 520px) {
-    .letter { padding-top: 112px; }
-    .prose { font-size: 16.5px; }
-  }
+  .signoff { margin-top: var(--s-6); }
+  .signature { display: inline-block; margin-top: 6px; font: 500 22px/1.2 var(--font-display); letter-spacing: -.02em; }
 </style>

@@ -1,65 +1,141 @@
 ---
 import { Image } from 'astro:assets';
-import HeroGraphic from '../HeroGraphic.astro';
-import AppStoreButton from '../AppStoreButton.astro';
-import Icon from '../Icon.astro';
+import Arrow from '../Arrow.astro';
 import { screen } from '../screens';
 import { path, type Locale } from '../../i18n';
-import { GITHUB_DOWNLOAD_URL } from '../../config';
+import { APP_STORE_URL } from '../../config';
 import type { Dict } from '../../i18n/en';
 interface Props { d: Dict; locale: Locale }
 const { d, locale } = Astro.props;
----
-<section class="hero" id="download">
-  <HeroGraphic />
-  <div class="container hero-copy">
-    <h1 class="reveal" style="--delay:.05s" set:html={d.hero.title} />
-    <div class="actions reveal" style="--delay:.15s">
-      <AppStoreButton d={d} />
-      <a class="btn btn-secondary btn-lg donate" href={path(locale, 'donate')}>
-        <Icon name="heart" size={18} class="heart" />{d.hero.donate}
-      </a>
-    </div>
-    <p class="alt-links reveal" style="--delay:.2s">
-      <a class="link" href={GITHUB_DOWNLOAD_URL}><Icon name="github" size={15} />{d.hero.github}</a>
-    </p>
-  </div>
+const h = d.hero;
 
-  <div class="container showcase reveal" style="--delay:.1s">
-    <div class="frame">
-      <Image src={screen('presenter', locale)} alt={d.showcase.alt} widths={[800, 1400, 2200]} sizes="(max-width: 1200px) 94vw, 1100px" loading="eager" />
+---
+<section class="hero hero--centred sp-hero" data-enter aria-labelledby="hero-h">
+  <!-- a relief map: terraces of a slow, uneven height field, sand in the low ground and the logo's blues on the
+       heights; the edge between two terraces breaks up into grain. A still CSS ground stands in without WebGL. -->
+  <div class="sp-relief" aria-hidden="true"><canvas data-relief></canvas></div>
+  <div class="wrap"><div class="hero-text">
+    <div class="hero__c">
+      <a class="pill" href="#pricing"><span>{h.pill}</span><span class="muted">{h.pillMore}</span></a>
+      <h1 id="hero-h">{h.title}</h1>
+      <p class="hero__lead">{h.lead}</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href={APP_STORE_URL}>{h.primary}<Arrow /></a>
+        <a class="btn btn--secondary" href={path(locale, 'donate')}>{h.secondary}</a>
+      </div>
     </div>
-  </div>
+    <div class="sp-hero__shot">
+      <div class="sp-ipad">
+        <Image src={screen('presenter', locale)} alt={h.alt} widths={[700, 1000, 1400, 1800]} sizes="(max-width: 639px) 92vw, 920px" loading="eager" fetchpriority="high" />
+      </div>
+    </div>
+  </div></div>
 </section>
 
 <style>
-  .hero { position: relative; padding-top: 72px; overflow: hidden; }
-  .hero-copy { display: flex; flex-direction: column; align-items: center; text-align: center; margin-top: -18px; position: relative; z-index: 2; }
-  h1 {
-    font-size: clamp(38px, 6vw, 68px);
-    font-weight: 680; letter-spacing: -.045em; line-height: 1.02;
-    background: linear-gradient(180deg, #fff 35%, rgba(255,255,255,.55));
-    -webkit-background-clip: text; background-clip: text; color: transparent;
-    text-wrap: balance;
-    padding-bottom: .06em;
-  }
-  .actions { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 36px; }
-  .donate { height: 54px; border-radius: 14px; }
-  .alt-links { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: 6px 10px; margin-top: 20px; font-size: 14px; color: var(--text-3); }
-  .alt-links .link { display: inline-flex; align-items: center; gap: 7px; color: var(--text-3); }
-  .alt-links .link:hover { color: var(--text); }
+  /* the hero is as tall as its words and the device; the waves move under both */
+  .sp-hero { position: relative; isolation: isolate; height: auto; min-height: 0; overflow: clip;
+    padding: calc(var(--nav, 72px) + var(--hgap, 56px)) 0 var(--sp-pad, 64px); }
+  .sp-hero > .wrap { height: auto; display: block; position: relative; z-index: 1; }
+  .sp-hero .hero-text { display: block; }
+  /* body text at 7:1 on the ground (the muted token reads 5.6:1) */
+  .hero__lead { color: #485060; }
 
-  .showcase { margin-top: clamp(56px, 8vw, 96px); max-width: 1180px; }
-  .frame {
-    position: relative; border-radius: clamp(14px, 2.4vw, 28px); padding: clamp(5px, .7vw, 9px);
-    background: linear-gradient(180deg, rgba(255,255,255,.16), rgba(255,255,255,.03));
-    box-shadow: 0 40px 100px -40px rgba(0, 0, 0, .9), 0 0 0 1px rgba(255,255,255,.06);
+  .sp-hero__shot { width: min(920px, 100%); margin: var(--s-8, 72px) auto 0; }
+  /* the iPad's presenter screen, whole, standing on the page ground */
+  .sp-ipad { padding: 10px; border-radius: 26px; background: #0b0c0f;
+    box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 40px 80px -40px rgba(10,40,110,.45), 0 12px 24px -16px rgba(18,21,27,.35); }
+  .sp-ipad :global(img) { display: block; width: 100%; height: auto; border-radius: 17px; }
+
+  /* the relief sits in a band from the buttons down behind the top of the device, faded at its edges */
+  .sp-relief { position: absolute; left: 0; right: 0; top: 32%; height: min(640px, 54%); z-index: 0; pointer-events: none;
+    -webkit-mask: linear-gradient(transparent, #000 30%, #000 72%, transparent), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    -webkit-mask-composite: source-in;
+    mask: linear-gradient(transparent, #000 30%, #000 72%, transparent), linear-gradient(90deg, transparent, #000 12%, #000 88%, transparent);
+    mask-composite: intersect;
+    background: radial-gradient(40% 50% at 30% 60%, rgba(0,87,240,.10), transparent), radial-gradient(40% 50% at 75% 45%, rgba(233,220,198,.7), transparent); }
+  .sp-relief.is-live { background: none; }
+  .sp-relief canvas { display: block; width: 100%; height: 100%; }
+  .sp-hero::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 30%; z-index: 0; pointer-events: none;
+    background: linear-gradient(rgba(246,247,249,0), var(--bg, #f6f7f9)); }
+
+  @media (max-width: 639px) {
+    /* the pill keeps one line on a phone: the platforms stand in the lead */
+    .sp-hero .pill > .muted { display: none; }
+    /* the donate button stays a full grey button beside the blue one, not a text link */
+    .sp-hero .btn-row > .btn--secondary { text-decoration: none; }
+    /* the relief starts under the buttons, so the words keep a clean ground */
+    .sp-relief { top: 50%; height: 46%; }
+    .sp-hero__shot { margin-top: var(--s-7, 48px); }
+    .sp-ipad { padding: 6px; border-radius: 16px; } .sp-ipad :global(img) { border-radius: 11px; }
   }
-  .frame :global(img) { width: 100%; border-radius: clamp(10px, 1.9vw, 21px); }
-  .showcase::after {
-    content: ''; position: absolute; left: 0; right: 0; bottom: -2px; height: 30%;
-    background: linear-gradient(transparent, var(--bg));
-    pointer-events: none;
-  }
-  .showcase { position: relative; }
 </style>
+
+<script>
+  // The relief: a height field from warped value noise (no symmetry, slow drift), cut into terraces. Each pixel's
+  // terrace is picked with a little noise added, so the border between two terraces dissolves into grain.
+  const cv = document.querySelector<HTMLCanvasElement>('[data-relief]');
+  const gl = cv?.getContext('webgl', { premultipliedAlpha: false, antialias: false });
+  if (cv && gl) {
+    const vs = 'attribute vec2 a;void main(){gl_Position=vec4(a,0.,1.);}';
+    const fs = `precision highp float;
+      uniform vec2 r; uniform float t;
+      float h2(vec2 p){ p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
+      float vn(vec2 p){ vec2 i = floor(p), f = fract(p); vec2 u = f * f * (3. - 2. * f);
+        return mix(mix(h2(i), h2(i + vec2(1, 0)), u.x), mix(h2(i + vec2(0, 1)), h2(i + vec2(1, 1)), u.x), u.y); }
+      float fbm(vec2 p){ float v = 0., a = .5; mat2 m = mat2(1.6, 1.2, -1.2, 1.6);
+        for (int i = 0; i < 5; i++) { v += a * vn(p); p = m * p + 3.1; a *= .5; } return v; }
+      void main(){
+        vec2 uv = gl_FragCoord.xy / r;
+        vec2 p = (gl_FragCoord.xy - .5 * r) / r.y * .8 + vec2(4.3, 1.7);
+        vec2 q = vec2(fbm(p + vec2(0., t * .02)), fbm(p * 1.3 + vec2(5.2, 1.3) - t * .014));
+        float h = fbm(p * .8 + 1.6 * q + vec2(t * .012, -t * .007));
+        // two uneven hills, a broad one low at the left and a steeper one high at the right
+        vec2 a1 = (uv - vec2(.16 + .02 * sin(t * .05), .38)) * vec2(1.9, 1.);
+        vec2 a2 = (uv - vec2(.83, .62 + .03 * cos(t * .04))) * vec2(2.6, 1.3);
+        h += .42 * exp(-dot(a1, a1) * 6.) + .36 * exp(-dot(a2, a2) * 9.);
+        float g = h2(gl_FragCoord.xy), n = 10.;
+        float hv = h * n;
+        float lv = floor(hv + (g - .5) * .8);              // the terrace; its border breaks into grain
+        float e = fract(hv);                                // where between two contour lines this pixel is
+        float line = (1. - smoothstep(.0, .09, e)) * step(.5, g * .5 + .7);   // a contour line, a little dotted
+        float k = clamp((lv - 5.) / 4., 0., 1.);          // 0 on the low ground, 1 on the tops
+        vec3 sand = vec3(.91, .85, .75), pale = vec3(.78, .86, 1.), blue = vec3(.0, .34, .94);
+        vec3 c = lv < 5. ? sand : mix(pale, blue, k * .7);
+        float fill = lv < 3. ? 0. : lv < 5. ? .38 : .26 + .5 * k;
+        fill *= mod(lv, 2.) < 1. ? 1. : .62;
+        vec3 lc = lv < 5. ? vec3(.62, .50, .33) : vec3(.0, .30, .86);
+        float la = line * (lv < 3. ? 0. : .42);
+        vec3 col = mix(c, lc, la / max(la + fill, .001));
+        gl_FragColor = vec4(col, clamp(fill + la, 0., 1.));
+      }`;
+    const sh = (type: number, src: string) => { const o = gl.createShader(type)!; gl.shaderSource(o, src); gl.compileShader(o); return o; };
+    const pr = gl.createProgram()!;
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, vs)); gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, fs)); gl.linkProgram(pr);
+    if (gl.getProgramParameter(pr, gl.LINK_STATUS)) {
+      gl.useProgram(pr);
+      gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer());
+      gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1, -1, 3, -1, -1, 3]), gl.STATIC_DRAW);
+      const loc = gl.getAttribLocation(pr, 'a'); gl.enableVertexAttribArray(loc); gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+      const ur = gl.getUniformLocation(pr, 'r'), ut = gl.getUniformLocation(pr, 't');
+      gl.enable(gl.BLEND); gl.blendFunc(gl.SRC_ALPHA, gl.ONE_MINUS_SRC_ALPHA);
+      cv.parentElement!.classList.add('is-live');
+      const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let raf = 0, on = true, last = 0;
+      // one canvas pixel a CSS pixel, so the grain stays fine
+      const size = () => { const b = cv.getBoundingClientRect(); cv.width = Math.round(b.width); cv.height = Math.round(b.height); gl.viewport(0, 0, cv.width, cv.height); };
+      const draw = (ms: number) => {
+        gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+        gl.uniform2f(ur, cv.width, cv.height); gl.uniform1f(ut, 20 + ms / 1000);
+        gl.drawArrays(gl.TRIANGLES, 0, 3);
+      };
+      // about 30 frames a second is plenty for a drift this slow
+      const loop = (ms: number) => { if (ms - last > 33) { draw(ms); last = ms; } if (on) raf = requestAnimationFrame(loop); };
+      size(); draw(0);
+      new ResizeObserver(() => { size(); draw(performance.now()); }).observe(cv);
+      if (!still) new IntersectionObserver(([e]) => {
+        on = e.isIntersecting; cancelAnimationFrame(raf); if (on) raf = requestAnimationFrame(loop);
+      }).observe(cv);
+    }
+  }
+</script>

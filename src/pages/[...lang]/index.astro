@@ -4,11 +4,8 @@ import Hero from '../../components/sections/Hero.astro';
 import Features from '../../components/sections/Features.astro';
 import Latex from '../../components/sections/Latex.astro';
 import Remote from '../../components/sections/Remote.astro';
-import Devices from '../../components/sections/Devices.astro';
-import Privacy from '../../components/sections/Privacy.astro';
 import Pricing from '../../components/sections/Pricing.astro';
 import Faq from '../../components/sections/Faq.astro';
-import Cta from '../../components/sections/Cta.astro';
 import { t, localePaths, type Locale } from '../../i18n';
 
 export const getStaticPaths = localePaths;
@@ -20,9 +17,6 @@ const d = t(locale);
   <Features d={d} locale={locale} />
   <Latex d={d} />
   <Remote d={d} locale={locale} />
-  <Devices d={d} />
-  <Privacy d={d} />
   <Pricing d={d} locale={locale} />
   <Faq d={d} locale={locale} />
-  <Cta d={d} locale={locale} />
 </Base>

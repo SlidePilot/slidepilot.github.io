@@ -1,7 +1,8 @@
 ---
-import '../styles/global.css';
+import { Image } from 'astro:assets';
 import AppIcon from '../components/AppIcon.astro';
-import Icon from '../components/Icon.astro';
+import { screen } from '../components/screens';
+import Arrow from '../components/Arrow.astro';
 import { t, path, locales, localeNames, type Locale } from '../i18n';
 import {
   APP_STORE_URL, CONTACT_EMAIL, DOCS_URL, GITHUB_ISSUES_URL, GITHUB_RELEASES_URL, GITHUB_URL,
@@ -17,9 +18,11 @@ interface Props {
   detectLanguage?: boolean;
   /** Unlisted single-language page: noindex, no hreflang alternates, language links go to the home pages. */
   unlisted?: boolean;
+  /** The page mounts a dealt moment (the home page: pinned-chapters). */
+  moment?: string;
 }
 
-const { locale, page = '', title, description, unlisted = false } = Astro.props;
+const { locale, page = '', title, description, unlisted = false, moment } = Astro.props;
 // English pages send first-time visitors to their browser language (not the 404 page, which would loop).
 const detectLanguage = Astro.props.detectLanguage ?? (locale === 'en' && page !== '404' && !unlisted);
 const langPage = unlisted ? '' : page;
@@ -27,17 +30,24 @@ const d = t(locale);
 const pageTitle = title ?? d.meta.title;
 const pageDescription = description ?? d.meta.description;
 const canonical = new URL(path(locale, page), Astro.site);
+const isHome = page === '';
 const home = path(locale);
+const at = (id: string) => (isHome ? `#${id}` : `${home}#${id}`);
 const year = new Date().getFullYear();
+const m = d.nav.menuItems;
 ---
 <!doctype html>
-<html lang={locale} class="no-js">
+<!-- kind: software (PDF presenter app). Deal: brand palette from the logo's blue (#0057f0) on a cool white
+     ground, pairing mona (Mona Sans + Geist Mono, display 500), radius soft, hero centred, ground sand,
+     effect silk-folds in the hero frame, moment pinned-chapters (remote), nav-mega, footer-columns,
+     close-word, rhythm space, buttons pill, mark: the client's own app icon. -->
+<html lang={locale} data-type="software" data-radius="soft" data-ground="sand" data-buttons="pill" data-motion>
   <head>
     <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
-    <meta name="theme-color" content="#06070a" />
+    <meta name="theme-color" content="#f6f7f9" />
     <link rel="canonical" href={canonical} />
     {unlisted ? (
       <meta name="robots" content="noindex, nofollow" />
@@ -58,7 +68,8 @@ const year = new Date().getFullYear();
     <meta property="og:image" content={new URL('/og.png', Astro.site)} />
     <meta property="og:locale" content={locale} />
     <meta name="twitter:card" content="summary_large_image" />
-    <script is:inline>document.documentElement.classList.remove('no-js');</script>
+    <meta name="site-kind" content="software" />
+    <meta name="page-type" content="software" />
     {detectLanguage && (
       <script is:inline>
         (function () {
@@ -74,246 +85,218 @@ const year = new Date().getFullYear();
         })();
       </script>
     )}
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Mona+Sans:wdth,wght@75..125,400..600&family=Geist+Mono:wght@400..500&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="/assets/system.css" />
+    <link rel="stylesheet" href="/assets/ui/cards.css" />
+    <link rel="stylesheet" href="/assets/motion/motion.css" />
+    <link rel="stylesheet" href="/assets/backgrounds/backgrounds.css" />
+    <link rel="stylesheet" href="/assets/layout/layout.css" />
+    <link rel="stylesheet" href="/assets/icons/icon.css" />
+    <style is:inline>
+:root {
+  --p-bg: #f6f7f9; --p-surface: #eceff4; --p-ink: #12151b; --p-muted: #5b6472;
+  --p-accent: #0057f0; --p-accent-ink: #f6f7f9; --p-action: #0057f0; --p-action-ink: #f6f7f9;
+  --p-inv-bg: #12151b; --p-inv-surface: #1f2228; --p-inv-ink: #f6f7f9; --p-inv-muted: #96989c;
+  --p-inv-accent: #0057f0; --p-inv-accent-ink: #f6f7f9; --p-inv-action: #0057f0; --p-inv-action-ink: #f6f7f9;
+  --font-display: "Mona Sans", system-ui, sans-serif;
+  --font-text: "Mona Sans", system-ui, sans-serif;
+  --font-mono: "Geist Mono", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --display-weight: 500;
+  --display-tracking: -0.03em;
+  --display-tracking-xl: -0.04em;
+  --display-stretch: 104%;
+  --ly-scale: 0.96;
+}
+    </style>
+    <style is:inline>
+/* this site's rhythm (the client's call over the kit's one-section-a-screen): every section is as tall as its
+   content, with one even gap between sections */
+:root { --sp-pad: 96px; scroll-padding-top: var(--nav, 72px);
+  /* The colour plan, three roles:
+     - neutrals (ink, muted, the grey ground, white sheets) carry the words and the app's own screens;
+     - blue, the logo's #0057f0 (--accent), is what you can do or what is on: the App Store button, links,
+       the picked feature, an open question, focus rings, marked code lines, the pairing code;
+     - sand is warmth in the picture layer only: the low ground of the hero's relief and its grain. It never
+       fills a button, card or panel, so it never pulls the eye from the blue. */
+  --sand: #e9dcc6; --sand-soft: #f3ece0; }
+@media (max-width: 1023px) { :root { --sp-pad: 80px; } }
+@media (max-width: 639px) { :root { --sp-pad: 60px; } }
+main > :is(section, .section):not(.hero) { height: auto; min-height: 0; padding: var(--sp-pad) 0; }
+main > :is(section, .section):not(.hero) > :is(.wrap, .container) { height: auto; }
+main > :is(section, .section):not(.hero) + :is(section, .section) { padding-top: var(--sp-pad); }
+footer.closing { height: auto; min-height: 0; padding: calc(var(--sp-pad) * 1.5) 0 32px; }
+footer.closing > .wrap { height: auto; }
+.close__word { margin-top: var(--s-6); }
+    </style>
+    <script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
+    {moment && (
+      <>
+        <script is:inline>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
+        <link rel="modulepreload" href="/assets/moments/moments.js" />
+        <link rel="modulepreload" href="/assets/moments/lib.js" />
+        <link rel="modulepreload" href={`/assets/moments/${moment}/moment.js`} />
+      </>
+    )}
   </head>
   <body>
-    <a class="skip" href="#main">Skip to content</a>
-    <header class="site-header" data-header>
-      <div class="container header-inner">
-        <a class="brand" href={home} aria-label="SlidePilot">
-          <AppIcon size={28} />
-          <span>SlidePilot</span>
-        </a>
-
-        <nav class="nav" aria-label="Main">
-          <a href={`${home}#features`}>{d.nav.features}</a>
-          <a href={`${home}#remote`}>{d.nav.remote}</a>
-          <a href={`${home}#pricing`}>{d.nav.pricing}</a>
-          <a href={`${home}#faq`}>{d.nav.faq}</a>
-          <a href={DOCS_URL}>{d.nav.docs}</a>
-          <a href={path(locale, 'donate')}>{d.nav.donate}</a>
-        </nav>
-
-        <div class="header-actions">
-          <details class="lang" data-menu>
-            <summary aria-label={d.nav.language}>
-              <Icon name="globe" size={17} />
-              <span class="lang-code">{locale.toUpperCase()}</span>
-            </summary>
-            <div class="menu-pop">
-              {locales.map((l) => (
-                <a href={path(l, langPage)} hreflang={l} lang={l} data-lang={l} aria-current={l === locale ? 'true' : undefined}>
-                  {localeNames[l]}
-                  {l === locale && <Icon name="check" size={15} />}
+    <header class="nav">
+      <div class="wrap nav__bar">
+        <a class="skip-link" href="#top">{d.nav.skip}</a>
+        <a class="nav__logo" href={isHome ? '#top' : home} aria-label="SlidePilot"><AppIcon size={28} /><span class="nav__name">SlidePilot</span></a>
+        <nav class="nav__links" aria-label="Main">
+          <div class="nav__item">
+            <a class="nav__link" href={at('features')}>{d.nav.features} <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <div class="nav__menu">
+              <div class="wrap grid">
+                <div class="menu-col span-3">
+                  <p class="t-label">{d.nav.groupStage}</p>
+                  <a href={at('features')}>{m.drawing[0]}<span>{m.drawing[1]}</span></a>
+                  <a href={at('features')}>{m.timer[0]}<span>{m.timer[1]}</span></a>
+                  <a href={at('features')}>{m.pointer[0]}<span>{m.pointer[1]}</span></a>
+                  <a href={at('features')}>{m.curtain[0]}<span>{m.curtain[1]}</span></a>
+                </div>
+                <div class="menu-col span-3">
+                  <p class="t-label">{d.nav.groupLatex}</p>
+                  <a href={at('latex')}>{m.notes[0]}<span>{m.notes[1]}</span></a>
+                  <a href={at('latex')}>{m.reload[0]}<span>{m.reload[1]}</span></a>
+                </div>
+                <a class="menu-card span-3 start-10" href={at('remote')}>
+                  <div class="panel"><Image class="frame__img menu-shot" src={screen('remote', locale)} alt={d.remote.steps[1].alt} widths={[320, 640]} sizes="300px" loading="lazy" /></div>
+                  <span class="t-card">{d.nav.card[0]}</span>
+                  <span class="t-small muted">{d.nav.card[1]}</span>
                 </a>
-              ))}
+              </div>
             </div>
-          </details>
-          <a class="btn btn-primary btn-sm" href={APP_STORE_URL}>{d.nav.download}</a>
-          <details class="mobile-nav" data-menu>
-            <summary aria-label={d.nav.menu}><Icon name="menu" size={20} /></summary>
-            <div class="menu-pop mobile-pop">
-              <a href={`${home}#features`}>{d.nav.features}</a>
-              <a href={`${home}#remote`}>{d.nav.remote}</a>
-              <a href={`${home}#pricing`}>{d.nav.pricing}</a>
-              <a href={`${home}#faq`}>{d.nav.faq}</a>
-              <a href={DOCS_URL}>{d.nav.docs}</a>
-              <a href={path(locale, 'donate')}>{d.nav.donate}</a>
+          </div>
+          <div class="nav__item"><a class="nav__link" href={at('remote')}>{d.nav.remote}</a></div>
+          <div class="nav__item"><a class="nav__link" href={at('pricing')}>{d.nav.pricing}</a></div>
+          <div class="nav__item"><a class="nav__link" href={at('faq')}>{d.nav.faq}</a></div>
+          <div class="nav__item"><a class="nav__link" href={DOCS_URL}>{d.nav.docs}</a></div>
+          <div class="nav__item">
+            <a class="nav__link" href={path(locale, langPage)} hreflang={locale}>{locale.toUpperCase()} <svg class="chev" viewBox="0 0 12 12" aria-hidden="true"><path d="M3 4.5l3 3 3-3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <div class="nav__menu">
+              <div class="wrap grid">
+                <div class="menu-col span-3">
+                  <p class="t-label">{d.nav.language}</p>
+                  {locales.map((l) => (
+                    <a href={path(l, langPage)} hreflang={l} lang={l} data-lang={l} aria-current={l === locale ? 'true' : undefined}>{localeNames[l]}</a>
+                  ))}
+                </div>
+              </div>
             </div>
-          </details>
+          </div>
+        </nav>
+        <div class="nav__actions">
+          <a class="nav__link" href={path(locale, 'donate')}>{d.nav.donate}</a>
+          <a class="btn btn--primary" href={APP_STORE_URL}>{d.nav.download}</a>
         </div>
+        <button class="nav__toggle" type="button" aria-expanded="false" aria-label={d.nav.menu}>
+          <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+        </button>
       </div>
     </header>
 
-    <main id="main">
+    <main id="top">
       <slot />
     </main>
 
-    <footer class="site-footer">
-      <div class="container">
-        <div class="footer-grid">
-          <div class="footer-brand">
-            <a class="brand" href={home}>
-              <AppIcon size={30} />
-              <span>SlidePilot</span>
-            </a>
-            <p>{d.footer.tagline}</p>
+    <footer class="footer closing" id="contact" aria-labelledby="close-h">
+      <div class="wrap">
+        <div class="closing__cta close--word">
+          <div class="section-head--split">
+            <div><h2 id="close-h">{d.close.title}</h2><p class="t-lead">{d.close.text}</p></div>
+            <a class="btn btn--primary" href={APP_STORE_URL}>{d.hero.primary}<Arrow /></a>
           </div>
-          <div>
-            <h3>{d.footer.product}</h3>
-            <a href={`${home}#features`}>{d.nav.features}</a>
-            <a href={`${home}#remote`}>{d.nav.remote}</a>
-            <a href={`${home}#pricing`}>{d.nav.pricing}</a>
-            <a href={`${home}#faq`}>{d.nav.faq}</a>
-            <a href={path(locale, 'donate')}>{d.nav.donate}</a>
-          </div>
-          <div>
-            <h3>{d.footer.resources}</h3>
-            <a href={DOCS_URL}>{d.footer.docs}</a>
-            <a href={GITHUB_URL}>{d.footer.github}</a>
-            <a href={GITHUB_RELEASES_URL}>{d.footer.changelog}</a>
-            <a href={GITHUB_ISSUES_URL}>{d.footer.issues}</a>
-          </div>
-          <div>
-            <h3>{d.footer.legal}</h3>
-            <a href={path(locale, 'imprint')}>{d.footer.imprint}</a>
-            <a href={path(locale, 'privacy')}>{d.footer.privacy}</a>
-            <a href={path(locale, 'terms')}>{d.footer.terms}</a>
-            <a href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
-          </div>
+          <p class="close__word" aria-hidden="true">SlidePilot</p>
         </div>
-        <div class="footer-bottom">
-          <span>© {year} SlidePilot. {d.footer.rights}</span>
-          <span class="footer-langs">
-            {locales.map((l) => (
-              <a href={path(l, langPage)} hreflang={l} data-lang={l} aria-current={l === locale ? 'true' : undefined}>{localeNames[l]}</a>
-            ))}
-          </span>
+        <div class="closing__links">
+          <div class="grid">
+            <div class="span-4 stack-4">
+              <a class="nav__logo" href={isHome ? '#top' : home}><AppIcon size={28} />SlidePilot</a>
+              <p class="footer__lede">{d.footer.tagline}</p>
+            </div>
+            <div class="span-2 footer__col"><h3>{d.footer.product}</h3><ul>
+              <li><a href={at('features')}>{d.nav.features}</a></li>
+              <li><a href={at('remote')}>{d.nav.remote}</a></li>
+              <li><a href={at('pricing')}>{d.nav.pricing}</a></li>
+              <li><a href={at('faq')}>{d.nav.faq}</a></li>
+            </ul></div>
+            <div class="span-2 footer__col"><h3>{d.footer.support}</h3><ul>
+              <li><a href={path(locale, 'donate')}>{d.nav.donate}</a></li>
+              <li><a href={DOCS_URL}>{d.footer.docs}</a></li>
+              <li><a href={`mailto:${CONTACT_EMAIL}`}>{d.footer.contact}</a></li>
+            </ul></div>
+            <div class="span-2 footer__col"><h3>{d.footer.source}</h3><ul>
+              <li><a href={GITHUB_URL}>{d.footer.github}</a></li>
+              <li><a href={GITHUB_RELEASES_URL}>{d.footer.changelog}</a></li>
+              <li><a href={GITHUB_ISSUES_URL}>{d.footer.issues}</a></li>
+            </ul></div>
+            <div class="span-2 footer__col"><h3>{d.footer.legal}</h3><ul>
+              <li><a href={path(locale, 'imprint')}>{d.footer.imprint}</a></li>
+              <li><a href={path(locale, 'privacy')}>{d.footer.privacy}</a></li>
+              <li><a href={path(locale, 'terms')}>{d.footer.terms}</a></li>
+            </ul></div>
+          </div>
+          <div class="footer__legal">
+            <span>&copy; {year} SlidePilot</span>
+            <span class="footer__langs">
+              {locales.map((l) => (
+                <a href={path(l, langPage)} hreflang={l} lang={l} data-lang={l} aria-current={l === locale ? 'true' : undefined}>{localeNames[l]}</a>
+              ))}
+            </span>
+          </div>
         </div>
       </div>
     </footer>
 
-    <script>
-      // Header background after scrolling
-      const header = document.querySelector('[data-header]');
-      const onScroll = () => header?.classList.toggle('scrolled', window.scrollY > 8);
-      onScroll();
-      window.addEventListener('scroll', onScroll, { passive: true });
-
-      // Close <details> menus on outside click / Escape / link click
-      const menus = [...document.querySelectorAll<HTMLDetailsElement>('[data-menu]')];
-      document.addEventListener('click', (e) => {
-        menus.forEach((m) => { if (!m.contains(e.target as Node)) m.open = false; });
-      });
-      document.addEventListener('keydown', (e) => { if (e.key === 'Escape') menus.forEach((m) => (m.open = false)); });
-      menus.forEach((m) => m.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => (m.open = false))));
-
+    <script is:inline>
       // Remember an explicit language choice
-      document.querySelectorAll<HTMLAnchorElement>('[data-lang]').forEach((a) =>
-        a.addEventListener('click', () => { try { localStorage.setItem('sp-lang', a.dataset.lang!); } catch {} }),
-      );
-
-      // Scroll reveal
-      const io = new IntersectionObserver((entries) => {
-        entries.forEach((en) => { if (en.isIntersecting) { en.target.classList.add('is-visible'); io.unobserve(en.target); } });
-      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-      document.querySelectorAll('.reveal').forEach((el) => io.observe(el));
-
-      // Touch screens: bring the calm illustration in the middle of the screen to life
-      if (matchMedia('(hover: none)').matches) {
-        const calm = new IntersectionObserver((entries) => {
-          entries.forEach((en) => en.target.classList.toggle('is-live', en.isIntersecting));
-        }, { rootMargin: '-35% 0px -35% 0px' });
-        document.querySelectorAll('.calm').forEach((el) => calm.observe(el));
-      }
-
+      document.querySelectorAll('[data-lang]').forEach(function (a) {
+        a.addEventListener('click', function () { try { localStorage.setItem('sp-lang', a.dataset.lang); } catch (e) {} });
+      });
       // Share / copy link buttons
-      document.querySelectorAll<HTMLButtonElement>('[data-share]').forEach((btn) => {
-        btn.addEventListener('click', async () => {
-          const url = 'https://slidepilotapp.com/';
-          const text = btn.dataset.shareText ?? '';
+      document.querySelectorAll('[data-share]').forEach(function (btn) {
+        btn.addEventListener('click', async function () {
+          var url = 'https://slidepilotapp.com/';
+          var text = btn.dataset.shareText || '';
           if (navigator.share && matchMedia('(pointer: coarse)').matches) {
-            try { await navigator.share({ title: 'SlidePilot', text, url }); return; } catch { return; }
+            try { await navigator.share({ title: 'SlidePilot', text: text, url: url }); } catch (e) {}
+            return;
           }
           try {
             await navigator.clipboard.writeText(url);
-            const label = btn.querySelector('[data-label]');
+            var label = btn.querySelector('[data-label]');
             if (label) {
-              const old = label.textContent;
-              label.textContent = btn.dataset.copied ?? 'Copied';
-              setTimeout(() => (label.textContent = old), 1800);
+              var old = label.textContent;
+              label.textContent = btn.dataset.copied || 'Copied';
+              setTimeout(function () { label.textContent = old; }, 1800);
             }
-          } catch {}
+          } catch (e) {}
         });
       });
     </script>
+    <script type="module" src="/assets/system.js" is:inline></script>
+    <script type="module" src="/assets/motion/motion.js" is:inline></script>
+    <script type="module" src="/assets/layout/layout.js" is:inline></script>
   </body>
 </html>
 
 <style>
-  .skip {
-    position: absolute; left: 12px; top: -48px; z-index: 100;
-    background: #fff; color: #000; padding: 8px 14px; border-radius: 8px; font-weight: 600;
+  .footer__langs { display: inline-flex; gap: var(--s-4); }
+  /* under 360px the bar holds the icon, the App Store button and the menu: the name steps aside */
+  @media (max-width: 359px) { .nav__name { display: none; } }
+  /* a small laptop: the links need the room, the app icon stands for the name */
+  @media (min-width: 1024px) and (max-width: 1199px) {
+    .nav__name { display: none; }
+    .nav__bar { gap: 16px; }
+    .nav__links { flex: 1 0 auto; }
+    .nav__links .nav__link, .nav__actions > .nav__link { padding: 0 6px; font-size: 14px; }
   }
-  .skip:focus { top: 12px; }
-
-  .site-header {
-    position: fixed; inset: 0 0 auto 0; z-index: 50;
-    transition: background .3s, border-color .3s, backdrop-filter .3s;
-    border-bottom: 1px solid transparent;
-  }
-  .site-header.scrolled {
-    background: rgba(6, 7, 10, .72);
-    backdrop-filter: saturate(160%) blur(18px);
-    -webkit-backdrop-filter: saturate(160%) blur(18px);
-    border-bottom-color: var(--border);
-  }
-  .header-inner { display: flex; align-items: center; height: 64px; gap: 24px; }
-  .brand { display: inline-flex; align-items: center; gap: 10px; font-weight: 650; font-size: 16px; letter-spacing: -.02em; }
-  .nav { display: flex; gap: 4px; margin: 0 auto; }
-  .nav a {
-    padding: 8px 12px; border-radius: 999px; font-size: 14px; color: var(--text-2);
-    transition: color .2s, background .2s;
-  }
-  .nav a:hover { color: var(--text); background: rgba(255,255,255,.05); }
-  .header-actions { display: flex; align-items: center; gap: 8px; margin-left: auto; }
-  .nav + .header-actions { margin-left: 0; }
-  .btn-sm { --h: 36px; padding: 0 14px; font-size: 13.5px; gap: 7px; }
-  .btn-sm :global(svg) { width: 15px; height: 15px; }
-  :global(.heart) { color: var(--pink); }
-
-  details { position: relative; }
-  summary {
-    list-style: none; cursor: pointer; display: inline-flex; align-items: center; gap: 6px;
-    height: 36px; padding: 0 10px; border-radius: 999px; color: var(--text-2); font-size: 13px; font-weight: 550;
-    transition: color .2s, background .2s;
-  }
-  summary::-webkit-details-marker { display: none; }
-  summary:hover, details[open] summary { color: var(--text); background: rgba(255,255,255,.06); }
-  .menu-pop {
-    position: absolute; right: 0; top: calc(100% + 8px); min-width: 170px;
-    padding: 6px; border-radius: 14px;
-    background: rgba(20, 22, 28, .92);
-    backdrop-filter: blur(20px); -webkit-backdrop-filter: blur(20px);
-    border: 1px solid var(--border-strong);
-    box-shadow: 0 20px 50px -10px rgba(0,0,0,.6);
-    display: flex; flex-direction: column;
-    animation: pop .18s var(--ease);
-  }
-  .menu-pop a {
-    display: flex; justify-content: space-between; align-items: center; gap: 12px;
-    padding: 9px 12px; border-radius: 9px; font-size: 14px; color: var(--text-2);
-  }
-  .menu-pop a:hover { background: rgba(255,255,255,.07); color: var(--text); }
-  .menu-pop a[aria-current] { color: var(--text); }
-  @keyframes pop { from { opacity: 0; transform: translateY(-4px) scale(.98); } }
-
-  .mobile-nav { display: none; }
-  @media (max-width: 900px) {
-    .nav { display: none; }
-    .header-actions { margin-left: auto !important; }
-    .mobile-nav { display: block; }
-  }
-  @media (max-width: 520px) {
-    .hide-sm { display: none; }
-    .lang-code { display: none; }
-    .header-actions { gap: 4px; }
-  }
-
-  .site-footer { border-top: 1px solid var(--border); padding: 64px 0 32px; margin-top: 40px; font-size: 14px; }
-  .footer-grid { display: grid; grid-template-columns: 1.6fr repeat(3, 1fr); gap: 40px; }
-  .footer-grid h3 { font-size: 13px; font-weight: 600; color: var(--text); margin-bottom: 14px; letter-spacing: 0; }
-  .footer-grid > div:not(.footer-brand) { display: flex; flex-direction: column; gap: 10px; }
-  .footer-grid a { color: var(--text-2); transition: color .2s; width: fit-content; }
-  .footer-grid a:hover { color: var(--text); }
-  .footer-brand p { color: var(--text-3); margin-top: 14px; max-width: 260px; }
-  .footer-bottom {
-    display: flex; justify-content: space-between; flex-wrap: wrap; gap: 16px;
-    margin-top: 56px; padding-top: 24px; border-top: 1px solid var(--border); color: var(--text-3); font-size: 13px;
-  }
-  .footer-langs { display: flex; gap: 16px; }
-  .footer-langs a:hover, .footer-langs a[aria-current] { color: var(--text); }
-  @media (max-width: 760px) {
-    .footer-grid { grid-template-columns: 1fr 1fr; }
-    .footer-brand { grid-column: 1 / -1; }
-  }
+  /* the name's ascenders stand above its .86 line box: clip only sideways */
+  .close__word { overflow-x: clip; overflow-y: visible; }
+  .footer__langs a[aria-current] { color: var(--ink); }
+  .nav__menu a[aria-current] { color: var(--accent); }
+  .menu-shot { object-position: 50% 30%; }
 </style>

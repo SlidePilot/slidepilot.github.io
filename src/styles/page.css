@@ -1,0 +1,17 @@
+/* Text pages (donate, legal, letter, 404): one reading column on the .wrap's left line, the system's
+   tokens and type; they are not stacked screens, so they sit in an <article>, never main > section. */
+.sp-page { padding: calc(var(--nav-h, 72px) + var(--s-8, 96px)) 0 var(--s-8, 96px); }
+.sp-page__head { display: grid; justify-items: start; gap: var(--s-4); max-width: 760px; padding-bottom: var(--s-6); margin-bottom: var(--s-6); border-bottom: 1px solid var(--line); }
+.sp-page__head h1 { font-size: var(--t-h2); }
+.sp-page__head .t-lead { color: var(--muted); max-width: 60ch; }
+.sp-prose { max-width: 68ch; font-size: 17px; line-height: 1.7; color: var(--ink); }
+.sp-prose :is(p, ul, ol) { margin: 0 0 var(--s-4); }
+.sp-prose ul { padding-left: 1.2em; list-style: disc; }
+.sp-prose li { margin-bottom: var(--s-2); }
+.sp-prose li::marker { color: var(--accent); }
+.sp-prose h2 { font-size: 22px; line-height: 1.3; margin: var(--s-6) 0 var(--s-3); }
+.sp-prose strong { font-weight: 600; }
+.sp-prose a { text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); overflow-wrap: anywhere; }
+.sp-prose a:hover { text-decoration-color: currentColor; }
+.sp-note { padding: var(--s-3) var(--s-4); border-radius: var(--r-md, 12px); background: var(--surface); font-size: 15px; }
+@media (max-width: 639px) { .sp-page { padding-top: calc(var(--nav-h, 56px) + var(--s-6, 48px)); } .sp-prose { font-size: 16px; } }

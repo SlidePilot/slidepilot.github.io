@@ -1,42 +1,39 @@
 ---
-import { Image } from 'astro:assets';
-import Icon from '../Icon.astro';
-import Glyph from '../Glyph.astro';
-import { screen } from '../screens';
-import type { Locale } from '../../i18n';
+import AppIcon from '../AppIcon.astro';
 import type { Dict } from '../../i18n/en';
-interface Props { d: Dict; locale: Locale }
-const { d, locale } = Astro.props;
+interface Props { d: Dict }
+const { d } = Astro.props;
 const r = d.remote;
-const icons = ['lock', 'wifi', 'eye'] as const; // one icon per point
 ---
-<section class="section remote" id="remote">
-  <div class="container layout">
-    <div class="text">
-      <div class="section-head reveal">
-        <span class="eyebrow"><Icon name="wifi" size={15} />{r.eyebrow}</span>
-        <h2 class="section-title">{r.title}</h2>
-        <p class="section-lead">{r.lead}</p>
+<!-- one screen: the three steps as a short list at the left, the pairing code on Mac and iPhone at the right -->
+<section class="section" id="remote" aria-labelledby="remote-h">
+  <div class="wrap">
+    <div class="grid sp-remote">
+      <div class="span-5 stack-5">
+        <h2 id="remote-h">{r.title}</h2>
+        <ol class="sp-steps">
+          {r.steps.map((s, i) => (
+            <li>
+              <span class="sp-steps__n" aria-hidden="true">{i + 1}</span>
+              <div><h3>{s.title}</h3><p>{s.text}</p></div>
+            </li>
+          ))}
+        </ol>
       </div>
-      <ul class="points">
-        {r.points.map((p, i) => (
-          <li class="reveal" style={`--delay:${i * 0.07}s`}>
-            <span class="pi"><Icon name={icons[i]} size={18} /></span>
-            <div><h3>{p.title}</h3><p>{p.text}</p></div>
-          </li>
-        ))}
-      </ul>
-    </div>
-
-    <div class="visual reveal" style="--delay:.1s">
-      <div class="phone">
-        <Image src={screen('remote', locale)} alt={r.alt} widths={[330, 660]} sizes="300px" />
-      </div>
-      <div class="pair card">
-        <span class="pair-icon"><Glyph id="pair" /></span>
-        <div>
-          <small>{r.pairing}</small>
-          <div class="code" aria-hidden="true"><span>482</span><span>913</span></div>
+      <div class="span-6 start-7 sp-pair-wrap">
+        <div class="sp-pair" role="img" aria-label={r.steps[0].alt}>
+          <div class="sp-pair__card">
+            <span class="sp-pair__who"><AppIcon size={24} />{r.mac}</span>
+            <span class="sp-pair__label">{r.pairing}</span>
+            <span class="sp-pair__code">482 913</span>
+          </div>
+          <span class="sp-pair__link" aria-hidden="true"><i></i><i></i><i></i></span>
+          <div class="sp-pair__card">
+            <span class="sp-pair__who"><AppIcon size={24} />{r.phone}</span>
+            <span class="sp-pair__label">{r.pairing}</span>
+            <span class="sp-pair__code">482 913</span>
+          </div>
+          <span class="sp-pair__note"><span class="sp-pair__ok" aria-hidden="true"></span>{r.pairingNote}</span>
         </div>
       </div>
     </div>
@@ -44,35 +41,33 @@ const icons = ['lock', 'wifi', 'eye'] as const; // one icon per point
 </section>
 
 <style>
-  .remote { overflow: hidden; }
-  .layout { display: grid; grid-template-columns: 1.1fr 1fr; gap: 64px; align-items: center; }
-  .points { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 22px; }
-  .points li { display: flex; gap: 16px; }
-  .pi { flex: none; width: 40px; height: 40px; border-radius: 12px; display: grid; place-items: center; background: var(--surface-strong); border: 1px solid var(--border); color: var(--text-2); }
-  .points h3 { font-size: 17px; font-weight: 620; letter-spacing: -.015em; }
-  .points p { color: var(--text-2); font-size: 15px; margin-top: 2px; }
+  .sp-remote { align-items: center; }
+  .sp-steps { display: grid; gap: var(--s-5); list-style: none; padding: 0; margin: var(--s-6) 0 0; }
+  .sp-steps li { display: grid; grid-template-columns: 28px 1fr; gap: var(--s-3); }
+  .sp-steps__n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font: 500 13px/1 var(--font-mono);
+    color: var(--accent); background: rgba(0,87,240,.08); }
+  .sp-steps h3 { font: 500 var(--t-lead, 19px)/1.4 var(--font-text); letter-spacing: -0.01em; margin: 0; }
+  .sp-steps p { margin: 4px 0 0; color: var(--muted); max-width: 46ch; }
 
-  .visual { position: relative; display: grid; place-items: center; padding: 20px 0 40px; }
-  .phone {
-    width: min(300px, 70vw); border-radius: 48px; padding: 10px;
-    background: linear-gradient(160deg, #3a3f4a, #15171c 40%, #2a2e36);
-    box-shadow: 0 0 0 1px rgba(255,255,255,.08), 0 50px 100px -30px rgba(0,0,0,.9);
-    transform: rotate(-4deg);
-  }
-  .phone :global(img) { border-radius: 39px; width: 100%; }
-  .pair {
-    position: absolute; left: 0; bottom: 18%; display: flex; align-items: center; gap: 14px;
-    padding: 14px 18px; border-radius: 18px;
-    background: rgba(20, 23, 30, .82); backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
-    box-shadow: 0 20px 50px -10px rgba(0,0,0,.7);
-  }
-  .pair-icon { width: 40px; height: 40px; border-radius: 11px; background: linear-gradient(#3da8ff, #0057f0 70%); display: grid; place-items: center; }
-  .pair-icon :global(svg) { width: 72%; }
-  .pair small { font-size: 11.5px; color: var(--text-3); }
-  .code { display: flex; gap: 10px; font: 600 24px/1.1 var(--mono); letter-spacing: .08em; }
-
-  @media (max-width: 900px) {
-    .layout { grid-template-columns: 1fr; gap: 32px; }
-    .pair { left: 50%; transform: translateX(-100%); }
+  /* the pairing: two devices showing the same code, joined by a quiet pulse */
+  .sp-pair { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s-4); padding: clamp(24px, 4vw, 48px);
+    border-radius: 24px; background: #fff; border: 1px solid rgba(18,21,27,.08); box-shadow: 0 24px 48px -32px rgba(18,21,27,.25); }
+  .sp-pair__card { display: grid; gap: 10px; padding: 20px; border-radius: 16px; background: #f6f7f9; border: 1px solid rgba(18,21,27,.06); }
+  .sp-pair__who { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; }
+  .sp-pair__label { font-size: 13px; color: var(--muted); }
+  .sp-pair__code { font: 500 clamp(26px, 3vw, 36px)/1 var(--font-mono); letter-spacing: .02em; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }
+  .sp-pair__link { display: flex; gap: 6px; }
+  .sp-pair__link i { width: 6px; height: 6px; border-radius: 50%; background: var(--accent); opacity: .25; animation: sp-pulse 1.8s ease-in-out infinite; }
+  .sp-pair__link i:nth-child(2) { animation-delay: .2s; } .sp-pair__link i:nth-child(3) { animation-delay: .4s; }
+  @keyframes sp-pulse { 0%, 100% { opacity: .2; } 40% { opacity: .9; } }
+  .sp-pair__note { grid-column: 1 / -1; justify-self: center; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; color: var(--ink); }
+  .sp-pair__ok { width: 8px; height: 8px; border-radius: 50%; background: #1fae5b; box-shadow: 0 0 0 4px rgba(31,174,91,.15); }
+  @media (prefers-reduced-motion: reduce) { .sp-pair__link i { animation: none; opacity: .5; } }
+  @media (max-width: 1023px) { .sp-pair-wrap { margin-top: var(--s-6); } }
+  @media (max-width: 639px) {
+    .sp-pair { gap: 8px; padding: 16px; }
+    .sp-pair__card { padding: 12px; gap: 6px; }
+    .sp-pair__code { font-size: 19px; }
+    .sp-pair__link { gap: 3px; } .sp-pair__link i { width: 4px; height: 4px; }
   }
 </style>
