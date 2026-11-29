@@ -92,7 +92,8 @@ function nav() {
       item.querySelector('.nav__link').after(btn);
     }
     const label = item.querySelector('.nav__link')?.textContent.trim() || 'section';
-    btn.setAttribute('aria-label', `Show ${label} links`);
+    // the item's own name in the page's language; aria-expanded says whether it is open
+    if (!btn.hasAttribute('aria-label')) btn.setAttribute('aria-label', label);
     btn.setAttribute('aria-expanded', 'false');
     btn.addEventListener('click', () => {
       const open = !item.classList.contains('is-expanded');

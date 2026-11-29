@@ -18,11 +18,9 @@ interface Props {
   detectLanguage?: boolean;
   /** Unlisted single-language page: noindex, no hreflang alternates, language links go to the home pages. */
   unlisted?: boolean;
-  /** The page mounts a dealt moment (the home page: pinned-chapters). */
-  moment?: string;
 }
 
-const { locale, page = '', title, description, unlisted = false, moment } = Astro.props;
+const { locale, page = '', title, description, unlisted = false } = Astro.props;
 // English pages send first-time visitors to their browser language (not the 404 page, which would loop).
 const detectLanguage = Astro.props.detectLanguage ?? (locale === 'en' && page !== '404' && !unlisted);
 const langPage = unlisted ? '' : page;
@@ -37,10 +35,9 @@ const year = new Date().getFullYear();
 const m = d.nav.menuItems;
 ---
 <!doctype html>
-<!-- kind: software (PDF presenter app). Deal: brand palette from the logo's blue (#0057f0) on a cool white
-     ground, pairing mona (Mona Sans + Geist Mono, display 500), radius soft, hero centred, ground sand,
-     effect silk-folds in the hero frame, moment pinned-chapters (remote), nav-mega, footer-columns,
-     close-word, rhythm space, buttons pill, mark: the client's own app icon. -->
+<!-- kind: software (PDF presenter app). The logo's blue (#0057f0) on a cool white ground, Mona Sans + Geist Mono,
+     radius soft, hero centred over a topographic relief, Features pinned while scrolling, nav-mega,
+     footer-columns, close-word, buttons pill, mark: the client's own app icon. -->
 <html lang={locale} data-type="software" data-radius="soft" data-ground="sand" data-buttons="pill" data-motion>
   <head>
     <meta charset="utf-8" />
@@ -48,7 +45,7 @@ const m = d.nav.menuItems;
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
     <meta name="theme-color" content="#f6f7f9" />
-    <link rel="canonical" href={canonical} />
+    {page !== '404' && <link rel="canonical" href={canonical} />}
     {unlisted ? (
       <meta name="robots" content="noindex, nofollow" />
     ) : (
@@ -64,8 +61,11 @@ const m = d.nav.menuItems;
     <meta property="og:type" content="website" />
     <meta property="og:title" content={pageTitle} />
     <meta property="og:description" content={pageDescription} />
-    <meta property="og:url" content={canonical} />
-    <meta property="og:image" content={new URL('/og.png', Astro.site)} />
+    {page !== '404' && <meta property="og:url" content={canonical} />}
+    <meta property="og:image" content={new URL(`/og-${locale}.png`, Astro.site)} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={pageTitle} />
     <meta property="og:locale" content={locale} />
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="site-kind" content="software" />
@@ -131,14 +131,6 @@ footer.closing > .wrap { height: auto; }
 .close__word { margin-top: var(--s-6); }
     </style>
     <script is:inline>document.documentElement.classList.add('m-enter');setTimeout(()=>document.documentElement.classList.add('m-enter-done'),700)</script>
-    {moment && (
-      <>
-        <script is:inline>document.documentElement.classList.add('mo-js');setTimeout(()=>document.documentElement.classList.add('mo-safe'),2500)</script>
-        <link rel="modulepreload" href="/assets/moments/moments.js" />
-        <link rel="modulepreload" href="/assets/moments/lib.js" />
-        <link rel="modulepreload" href={`/assets/moments/${moment}/moment.js`} />
-      </>
-    )}
   </head>
   <body>
     <header class="nav">
@@ -299,4 +291,6 @@ footer.closing > .wrap { height: auto; }
   .footer__langs a[aria-current] { color: var(--ink); }
   .nav__menu a[aria-current] { color: var(--accent); }
   .menu-shot { object-position: 50% 30%; }
+  /* the card keeps its title and line under the picture instead of spreading them over the menu's height */
+  .menu-card { align-content: start; }
 </style>
