@@ -1,55 +1,62 @@
 ---
-import Icon from '../Icon.astro';
 import { path, type Locale } from '../../i18n';
+import { CONTACT_EMAIL } from '../../config';
 import type { Dict } from '../../i18n/en';
 interface Props { d: Dict; locale: Locale }
 const { d, locale } = Astro.props;
-const fill = (s: string) => s.replaceAll('{donate}', path(locale, 'donate'));
+const donate = path(locale, 'donate');
 ---
-<section class="section" id="faq">
-  <div class="container faq-layout">
-    <div class="section-head reveal">
-      <span class="eyebrow">{d.faq.eyebrow}</span>
-      <h2 class="section-title">{d.faq.title}</h2>
-    </div>
-    <div class="groups">
-      {d.faq.groups.map((g) => (
-        <div class="group reveal">
-          <h3>{g.title}</h3>
-          {g.items.map((item) => (
-            <details>
-              <summary>{item.q}<span class="plus"><Icon name="plus" size={16} /></span></summary>
-              <div class="answer" set:html={fill(item.a)} />
-            </details>
-          ))}
-        </div>
-      ))}
+<!-- the questions fold: only the questions show, one opens at a time when asked -->
+<section class="section" id="faq" aria-labelledby="faq-h">
+  <div class="wrap">
+    <div class="grid sp-faq-grid">
+      <div class="span-4 sp-faq-head">
+        <h2 id="faq-h">{d.faq.title}</h2>
+        <p class="t-lead">{d.faq.grey}</p>
+        <a class="sp-contact" href={`mailto:${CONTACT_EMAIL}`}><img class="sp-contact__icon" src="/apple-touch-icon.png" alt="" width="48" height="48" /><span class="link">{CONTACT_EMAIL}</span></a>
+      </div>
+      <div class="span-7 start-6 sp-faq">
+        {d.faq.items.map((item) => (
+          <details class="sp-faq__item" name="faq">
+            <summary><h3>{item.q}</h3><span class="sp-faq__sign" aria-hidden="true"></span></summary>
+            <div class="sp-faq__a"><p set:html={item.a.replace('{donate}', donate)} /></div>
+          </details>
+        ))}
+      </div>
     </div>
   </div>
 </section>
 
 <style>
-  .faq-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 48px; align-items: start; }
-  .faq-layout .section-head { position: sticky; top: 100px; }
-  .groups { display: flex; flex-direction: column; gap: 36px; }
-  .group h3 { font-size: 13px; font-weight: 600; color: var(--text-3); text-transform: uppercase; letter-spacing: .08em; margin-bottom: 6px; }
-  details { border-bottom: 1px solid var(--border); }
-  summary {
-    list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 16px;
-    padding: 18px 0; font-size: 17px; font-weight: 560; letter-spacing: -.01em;
-    transition: color .2s;
-  }
-  summary::-webkit-details-marker { display: none; }
-  summary:hover { color: #fff; }
-  .plus { flex: none; width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; background: var(--surface-strong); color: var(--text-2); transition: transform .3s var(--ease), background .2s; }
-  details[open] .plus { transform: rotate(45deg); background: rgba(61,168,255,.18); color: var(--blue); }
-  .answer { padding: 0 44px 20px 0; color: var(--text-2); font-size: 15.5px; line-height: 1.65; animation: fade .3s var(--ease); }
-  .answer :global(a) { color: var(--text); text-decoration: underline; text-decoration-color: rgba(61,168,255,.6); text-underline-offset: 3px; }
-  .answer :global(strong) { color: var(--text); font-weight: 600; }
-  @keyframes fade { from { opacity: 0; transform: translateY(-4px); } }
-  @media (max-width: 860px) {
-    .faq-layout { grid-template-columns: 1fr; gap: 0; }
-    .faq-layout .section-head { position: static; }
-    .answer { padding-right: 0; }
-  }
+  .sp-faq-head { display: grid; align-content: start; gap: var(--s-4); }
+  .sp-faq-head .sp-contact { margin-top: var(--s-3); }
+  @media (min-width: 1024px) { .sp-faq-head { position: sticky; top: calc(var(--nav, 72px) + 40px); align-self: start; } }
+  @media (max-width: 1023px) { .sp-faq { margin-top: var(--s-6); } }
+  .sp-contact { display: inline-flex; align-items: center; gap: var(--s-3); color: var(--ink); text-decoration: none; }
+  .sp-contact__icon { width: 48px; height: 48px; border-radius: 12px; flex: none; }
+
+  .sp-faq { border-top: 1px solid var(--line); }
+  .sp-faq__item { border-bottom: 1px solid var(--line); }
+  .sp-faq__item summary { display: flex; align-items: center; justify-content: space-between; gap: var(--s-4); padding: 20px 0;
+    list-style: none; cursor: pointer; }
+  .sp-faq__item summary::-webkit-details-marker { display: none; }
+  .sp-faq__item h3 { font: 500 var(--t-lead, 19px)/1.4 var(--font-text); letter-spacing: -0.01em; margin: 0; }
+  .sp-faq__item summary:hover h3 { color: var(--accent); }
+  .sp-faq__item summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 6px; }
+  /* a plus in a grey circle; open, it turns into a blue minus (blue: what is on) */
+  .sp-faq__sign { position: relative; flex: none; width: 28px; height: 28px; border-radius: 50%; background: rgba(18,21,27,.06); transition: background-color 200ms ease; }
+  .sp-faq__sign::before, .sp-faq__sign::after { content: ""; position: absolute; left: 50%; top: 50%; width: 11px; height: 1.5px; margin: -0.75px 0 0 -5.5px;
+    background: var(--ink); border-radius: 1px; transition: transform 240ms ease; }
+  .sp-faq__sign::after { transform: rotate(90deg); }
+  .sp-faq__item[open] .sp-faq__sign { background: rgba(0,87,240,.1); }
+  .sp-faq__item[open] .sp-faq__sign::before { background: var(--accent); }
+  .sp-faq__item[open] .sp-faq__sign::after { transform: rotate(0deg); }
+  .sp-faq__a { padding: 0 48px 22px 0; }
+  .sp-faq__a p { margin: 0; color: var(--muted); max-width: 62ch; }
+  .sp-faq__item::details-content { block-size: 0; overflow: clip; transition: block-size 280ms ease, content-visibility 280ms allow-discrete; }
+  .sp-faq__item[open]::details-content { block-size: auto; }
+  @supports (interpolate-size: allow-keywords) { .sp-faq { interpolate-size: allow-keywords; } }
+  @media (prefers-reduced-motion: reduce) { .sp-faq__item::details-content, .sp-faq__sign::after { transition: none; } }
+  .sp-faq :global(a) { color: var(--ink); text-decoration: underline; text-underline-offset: 3px; text-decoration-color: var(--line-strong); }
+  .sp-faq :global(a:hover) { text-decoration-color: currentColor; }
 </style>

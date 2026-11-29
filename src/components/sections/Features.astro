@@ -6,238 +6,209 @@ import type { Dict } from '../../i18n/en';
 interface Props { d: Dict; locale: Locale }
 const { d, locale } = Astro.props;
 const f = d.features;
-const thumbs = Array.from({ length: 8 }, (_, i) => i);
+// the other slides of the same Kepler deck the screenshots show, in the page's language
+const deck: Record<Locale, Record<number, string>> = {
+  en: { 1: 'Kepler’s laws', 2: 'First law', 5: 'Why it matters', 6: 'Questions' },
+  de: { 1: 'Keplers Gesetze', 2: 'Erstes Gesetz', 5: 'Warum es zählt', 6: 'Fragen' },
+  fr: { 1: 'Lois de Kepler', 2: 'Première loi', 5: 'Pourquoi ça compte', 6: 'Questions' },
+};
+const titles = deck[locale];
+const items = [
+  { id: 'drawing', ...f.drawing },
+  { id: 'timer', ...f.timer },
+  { id: 'pointer', ...f.pointer },
+  { id: 'curtain', ...f.curtain },
+  { id: 'overview', ...f.overview },
+];
 ---
-<section class="section" id="features">
-  <div class="container">
-    <div class="section-head center reveal">
-      <span class="eyebrow">{f.eyebrow}</span>
-      <h2 class="section-title">{f.title}</h2>
-      <p class="section-lead">{f.lead}</p>
+<!-- one list, one preview: every tool weighs the same; on a desktop the picked tool shows in the frame at the
+     right, on a tablet or phone each tool carries its own picture under its lines -->
+<section class="section" id="features" aria-labelledby="features-h">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 id="features-h">{f.title} <span class="muted">{f.grey}</span></h2>
     </div>
-
-    <div class="bento">
-      <!-- Layout -->
-      <article class="card tile primary span-2 reveal">
-        <div class="illo illo-layout" aria-hidden="true">
-          <div class="win">
-            <div class="pane p-current"><span>{d.illo.current}</span><div class="slide"><i></i><b></b><b class="short"></b></div></div>
-            <div class="pane p-next"><span>{d.illo.next}</span><div class="slide"><i></i><b></b></div></div>
-            <div class="pane p-notes"><span>{d.illo.notes}</span><div class="lines"><b></b><b></b><b class="short"></b></div></div>
-          </div>
-        </div>
-        <div class="copy"><h3>{f.presenter.title}</h3><p>{f.presenter.text}</p></div>
-      </article>
-
-      <!-- Timer -->
-      <article class="card tile calm reveal" style="--delay:.08s">
-        <div class="illo illo-timer" aria-hidden="true" data-timer>
-          <svg viewBox="0 0 120 120" class="ring">
-            <circle cx="60" cy="60" r="52" class="track" />
-            <circle cx="60" cy="60" r="52" class="bar" pathLength="100" />
-          </svg>
-          <div class="time"><span data-time>05:00</span><small>{d.illo.countdown}</small></div>
-        </div>
-        <div class="copy"><h3>{f.timer.title}</h3><p>{f.timer.text}</p></div>
-      </article>
-
-      <!-- Pointer -->
-      <article class="card tile calm reveal">
-        <div class="illo illo-pointer" aria-hidden="true">
-          <div class="slide-big">
-            <i class="title"></i>
-            <div class="chart"><b style="--h:40%"></b><b style="--h:65%"></b><b style="--h:52%"></b><b style="--h:88%"></b><b style="--h:70%"></b></div>
-            <div class="ptr"><span class="p-dot"></span><span class="p-circle"></span><span class="p-target"></span><svg class="p-cursor" viewBox="0 0 24 24"><path d="M5 3l14 8-6.5 1.5L10 19z" fill="#fff" stroke="#000" stroke-width="1.2" stroke-linejoin="round"/></svg></div>
-          </div>
-        </div>
-        <div class="copy"><h3>{f.pointer.title}</h3><p>{f.pointer.text}</p></div>
-      </article>
-
-      <!-- Drawing -->
-      <article class="card tile primary span-2 tile-shot calm reveal" style="--delay:.08s">
-        <div class="shot">
-          <Image src={screen('drawing', locale)} alt={f.drawing.alt} widths={[600, 1000, 1400]} sizes="(max-width: 900px) 92vw, 720px" />
-          <svg class="scribble" viewBox="0 0 400 200" aria-hidden="true"><path d="M40 150 C 90 60, 160 40, 220 90 S 330 170, 370 60" /></svg>
-        </div>
-        <div class="copy"><h3>{f.drawing.title}</h3><p>{f.drawing.text}</p></div>
-      </article>
-
-      <!-- Notes -->
-      <article class="card tile calm reveal">
-        <div class="illo illo-notes" aria-hidden="true">
-          <div class="doc">
-            <div class="toolbar"><b>B</b><i>I</i><u>U</u><span>•</span></div>
-            <p><strong>{d.illo.noteTitle}</strong> – {d.illo.noteIntro}</p>
-            <ul><li>{d.illo.noteItems[0]}</li><li>{d.illo.noteItems[1]}</li><li class="typing">{d.illo.noteItems[2]}<span class="caret"></span></li></ul>
-          </div>
-        </div>
-        <div class="copy"><h3>{f.notes.title}</h3><p>{f.notes.text}</p></div>
-      </article>
-
-      <!-- Curtain -->
-      <article class="card tile calm reveal" style="--delay:.06s">
-        <div class="illo illo-curtain" aria-hidden="true">
-          <div class="slide-big"><i class="title"></i><b></b><b></b><b class="short"></b><div class="curtain"></div></div>
-        </div>
-        <div class="copy"><h3>{f.curtain.title}</h3><p>{f.curtain.text}</p></div>
-      </article>
-
-      <!-- Navigator -->
-      <article class="card tile calm reveal" style="--delay:.12s">
-        <div class="illo illo-nav" aria-hidden="true">
-          <div class="thumbs">
-            {thumbs.map((i) => <div class="thumb" style={`--i:${i}`}><i></i><b></b><span>{i + 1}</span></div>)}
-          </div>
-        </div>
-        <div class="copy"><h3>{f.navigator.title}</h3><p>{f.navigator.text}</p></div>
-      </article>
+    <div class="sp-feat-track" data-feat-track>
+    <div class="sp-feat" data-feat>
+      <ol class="sp-feat__list">
+        {items.map((it, i) => (
+          <li class:list={['sp-feat__item', { 'is-on': i === 0 }]}>
+            <div class="sp-feat__btn">
+              <span class="sp-feat__n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+              <div class="sp-feat__t">
+                <h3><button type="button" aria-pressed={i === 0 ? 'true' : 'false'} aria-controls={`feat-${it.id}`}>{it.title}</button></h3>
+                <p>{it.text}</p>
+              </div>
+            </div>
+            <div class="sp-feat__visual" id={`feat-${it.id}`}>
+              {it.id === 'drawing' && (
+                <div class="sp-screen">
+                  <Image src={screen('drawing', locale)} alt={f.drawing.alt} widths={[600, 900, 1300]} sizes="(max-width: 1023px) 92vw, 680px" loading="lazy" />
+                </div>
+              )}
+              {it.id === 'timer' && (
+                <div class="sp-timer" role="img" aria-label={`${f.timer.label} 02:00`}>
+                  <span class="sp-timer__label">{f.timer.label}</span>
+                  <span class="sp-timer__time">00:02:00</span>
+                  <span class="sp-timer__bar" aria-hidden="true"><i></i></span>
+                  <span class="sp-timer__warn"><span class="sp-dot" aria-hidden="true"></span>{f.timer.warn}</span>
+                </div>
+              )}
+              {it.id === 'pointer' && (
+                <div class="sp-slide">
+                  <Image src={screen('slide-current', locale)} alt={f.pointer.alt} widths={[440, 880, 1300]} sizes="(max-width: 1023px) 92vw, 600px" loading="lazy" />
+                  <span class="sp-pointer" aria-hidden="true"></span>
+                </div>
+              )}
+              {it.id === 'curtain' && (
+                <div class="sp-curtain" role="img" aria-label={f.curtain.label}>
+                  <span class="sp-curtain__chip"><span class="sp-curtain__sq" aria-hidden="true"></span>{f.curtain.label}</span>
+                </div>
+              )}
+              {it.id === 'overview' && (
+                <div class="sp-thumbs" role="img" aria-label={f.overview.alt}>
+                  {[1, 2, 3, 4, 5, 6].map((n) => (
+                    <span class:list={['sp-thumb', { 'is-on': n === 3 }]}>
+                      {n === 3 && <Image src={screen('slide-current', locale)} alt="" widths={[240, 480]} sizes="200px" loading="lazy" />}
+                      {n === 4 && <Image src={screen('slide-next', locale)} alt="" widths={[240, 480]} sizes="200px" loading="lazy" />}
+                      {n !== 3 && n !== 4 && <span class="sp-thumb__blank" aria-hidden="true">{titles[n]}</span>}
+                      <small>{n}</small>
+                    </span>
+                  ))}
+                </div>
+              )}
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
     </div>
   </div>
 </section>
 
 <script>
-  // Countdown demo: 05:00 → 00:00 at high speed, with the two warnings.
-  document.querySelectorAll<HTMLElement>('[data-timer]').forEach((el) => {
-    const out = el.querySelector('[data-time]')!;
-    const total = 300;
-    let left = total;
-    let timer = 0;
-    const render = () => {
-      const m = Math.floor(left / 60), s = left % 60;
-      out.textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
-      el.style.setProperty('--p', String(left / total));
-      el.dataset.state = left <= 30 ? 'red' : left <= 120 ? 'yellow' : 'ok';
+  // Desktop: the list and the frame stay in place while the page scrolls on; every half screen of scrolling
+  // moves to the next tool. A click jumps the page to that tool's place. Tablet and phone: all pictures show.
+  document.querySelectorAll<HTMLElement>('[data-feat-track]').forEach((track) => {
+    const root = track.querySelector<HTMLElement>('[data-feat]')!;
+    const items = [...root.querySelectorAll<HTMLElement>('.sp-feat__item')];
+    const wide = matchMedia('(min-width: 1024px) and (min-height: 680px)');
+    let cur = 0;
+    const pick = (i: number) => {
+      if (i === cur) return; cur = i;
+      items.forEach((it, k) => {
+        it.classList.toggle('is-on', k === i);
+        it.querySelector('button')?.setAttribute('aria-pressed', String(k === i));
+      });
     };
-    const tile = el.closest('.calm');
-    const live = () => !tile || tile.matches(':hover') || tile.classList.contains('is-live');
-    const tick = () => { if (!live()) return; left = left <= 0 ? total : left - 1; render(); };
-    render();
-    if (matchMedia('(prefers-reduced-motion: reduce)').matches) { left = 95; render(); return; }
-    new IntersectionObserver(([e]) => {
-      if (e.isIntersecting && !timer) timer = window.setInterval(tick, 45);
-      else if (!e.isIntersecting && timer) { clearInterval(timer); timer = 0; }
-    }).observe(el);
+    const step = () => innerHeight * 0.5;
+    const top = () => parseFloat(getComputedStyle(root).top) || 0;
+    const layout = () => {
+      track.style.height = wide.matches ? `${root.offsetHeight + (items.length - 1) * step()}px` : '';
+      onScroll();
+    };
+    const onScroll = () => {
+      if (!wide.matches) return;
+      const passed = top() - track.getBoundingClientRect().top;
+      pick(Math.max(0, Math.min(items.length - 1, Math.floor((passed + step() * 0.5) / step()))));
+    };
+    items.forEach((it, i) => {
+      const b = it.querySelector('button')!;
+      b.addEventListener('click', () => {
+        if (!wide.matches) return;
+        const y = scrollY + track.getBoundingClientRect().top - top() + i * step();
+        scrollTo({ top: y, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+        pick(i);
+      });
+      b.addEventListener('keydown', (e) => {
+        const k = (e as KeyboardEvent).key, n = k === 'ArrowDown' ? i + 1 : k === 'ArrowUp' ? i - 1 : -1;
+        if (n >= 0 && n < items.length) { e.preventDefault(); items[n].querySelector('button')?.focus(); items[n].querySelector('button')?.click(); }
+      });
+    });
+    addEventListener('scroll', onScroll, { passive: true });
+    addEventListener('resize', layout);
+    wide.addEventListener('change', layout);
+    new ResizeObserver(layout).observe(root);
+    layout();
   });
 </script>
 
 <style>
-  .bento { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  .tile { display: flex; flex-direction: column; min-height: 380px; }
-  .span-2 { grid-column: span 2; }
-  .tile.calm { min-height: 300px; }
-  .copy { padding: 0 26px 24px; margin-top: auto; }
-  .copy h3 { font-size: 17px; font-weight: 620; letter-spacing: -.015em; }
-  .copy p { margin-top: 4px; color: var(--text-3); font-size: 14.5px; max-width: 460px; }
-  .primary .copy { padding: 0 32px 30px; }
-  .primary .copy h3 { font-size: 22px; letter-spacing: -.022em; }
-  .primary .copy p { color: var(--text-2); font-size: 15.5px; margin-top: 6px; }
-  .illo { flex: 1; display: grid; place-items: center; padding: 24px; min-height: 200px; position: relative; }
-  .calm .illo { opacity: .82; transition: opacity .4s var(--ease); }
-  .calm:hover .illo, .calm.is-live .illo { opacity: 1; }
+  .sp-feat { position: relative; }
+  .sp-feat__list { display: grid; gap: var(--s-2); list-style: none; padding: 0; margin: 0; }
+  .sp-feat__btn { position: relative; box-sizing: border-box; display: grid; grid-template-columns: 32px 1fr; gap: var(--s-3); width: 100%;
+    padding: var(--s-4) var(--s-5); border-radius: 14px; cursor: pointer; transition: background-color 200ms ease; }
+  .sp-feat__t button { all: unset; cursor: pointer; }
+  /* the title's button covers the whole row, so the row is the target */
+  .sp-feat__t button::after { content: ""; position: absolute; inset: 0; border-radius: 14px; }
+  .sp-feat__t button:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .sp-feat__n { font: 500 13px/28px var(--font-mono); color: var(--muted); }
+  .sp-feat__t h3 { font: 500 var(--t-lead, 19px)/1.4 var(--font-text); letter-spacing: -0.01em; margin: 0; }
+  .sp-feat__t p { margin: 4px 0 0; color: var(--muted); max-width: 46ch; }
 
-  @media (max-width: 900px) {
-    .bento { grid-template-columns: 1fr 1fr; }
-    .span-2 { grid-column: 1 / -1; }
+  /* the shared look of every picture: a white sheet with a hairline, no coloured ground */
+  .sp-feat__visual { display: grid; place-items: center; background: #fff; border: 1px solid rgba(18,21,27,.08); border-radius: 20px;
+    box-shadow: 0 1px 2px rgba(18,21,27,.04), 0 24px 48px -32px rgba(18,21,27,.25); overflow: hidden; }
+
+  /* desktop: list left, one frame right; the picked tool's picture fades in */
+  @media (min-width: 1024px) and (min-height: 680px) {
+    .sp-feat { position: sticky; top: calc(var(--nav, 72px) + 40px); }
   }
-  @media (max-width: 620px) {
-    .bento { grid-template-columns: 1fr; }
-    .tile { min-height: 0; }
+  /* a short screen: the rows close up so all five stay in view while pinned */
+  @media (min-width: 1024px) and (max-height: 899px) {
+    .sp-feat { top: calc(var(--nav, 72px) + 16px); }
+    .sp-feat__list { gap: 2px; }
+    .sp-feat__btn { padding: 12px var(--s-4); }
+    .sp-feat__t p { font-size: 15px; }
   }
-
-  /* Shared mini-slide parts */
-  .slide, .slide-big { background: #fff; border-radius: 6px; position: relative; overflow: hidden; }
-  .slide i, .slide-big .title { display: block; height: 8%; min-height: 6px; width: 55%; background: #2b6fe6; border-radius: 3px; margin: 8% 8% 6%; }
-  .slide b, .slide-big b { display: block; height: 5px; margin: 0 8% 7px; background: #d6dbe4; border-radius: 3px; }
-  .short { width: 45%; }
-
-  /* Layout illustration */
-  .illo-layout .win {
-    position: relative; width: min(100%, 520px); aspect-ratio: 16 / 8.4;
-    background: #111318; border: 1px solid var(--border-strong); border-radius: 12px;
-    box-shadow: 0 30px 60px -20px rgba(0,0,0,.7);
+  @media (min-width: 1024px) {
+    .sp-feat { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gutter, 32px); }
+    .sp-feat__list { grid-column: 1; align-content: start; }
+    .sp-feat__item:hover .sp-feat__btn { background: rgba(18,21,27,.035); }
+    .sp-feat__item.is-on .sp-feat__btn { background: #fff; box-shadow: 0 0 0 1px rgba(18,21,27,.08), 0 8px 24px -16px rgba(18,21,27,.25); }
+    .sp-feat__item.is-on .sp-feat__n { color: var(--accent); }
+    .sp-feat__visual { position: absolute; top: 0; bottom: 0; right: 0; width: calc((100% - var(--gutter, 32px)) * 7 / 12);
+      opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity 320ms ease, transform 420ms cubic-bezier(.2,.7,.2,1), visibility 0s 320ms; }
+    .sp-feat__item.is-on .sp-feat__visual { opacity: 1; visibility: visible; transform: none; transition: opacity 320ms ease, transform 420ms cubic-bezier(.2,.7,.2,1); }
   }
-  .pane { position: absolute; display: flex; flex-direction: column; gap: 5px; transition: all .8s var(--ease); }
-  .pane > span { font-size: 10px; color: var(--text-3); text-align: center; }
-  .pane .slide { flex: 1; }
-  .pane .lines { flex: 1; background: #fff; border-radius: 6px; padding: 10% 8%; }
-  .pane .lines b { display: block; height: 5px; background: #d6dbe4; border-radius: 3px; margin-bottom: 8px; }
-  .p-current { animation: lay-current 12s var(--ease) infinite; }
-  .p-next { animation: lay-next 12s var(--ease) infinite; }
-  .p-notes { animation: lay-notes 12s var(--ease) infinite; }
-  @keyframes lay-current {
-    0%, 28% { left: 4%; top: 7%; width: 56%; height: 86%; }
-    33%, 61% { left: 40%; top: 7%; width: 56%; height: 86%; }
-    66%, 95% { left: 4%; top: 7%; width: 44%; height: 40%; }
-    100% { left: 4%; top: 7%; width: 56%; height: 86%; }
+  /* tablet and phone: each tool's picture under its lines, all shown */
+  @media (max-width: 1023px) {
+    .sp-feat__list { gap: var(--s-6); }
+    .sp-feat__btn { padding: 0; } .sp-feat__t button { cursor: default; }
+    .sp-feat__visual { margin-top: var(--s-4); aspect-ratio: 16 / 10; }
   }
-  @keyframes lay-next {
-    0%, 28% { left: 64%; top: 7%; width: 32%; height: 40%; }
-    33%, 61% { left: 4%; top: 7%; width: 32%; height: 40%; }
-    66%, 95% { left: 52%; top: 7%; width: 44%; height: 40%; }
-    100% { left: 64%; top: 7%; width: 32%; height: 40%; }
+  @media (prefers-reduced-motion: reduce) { .sp-feat__visual { transition: none !important; } }
+
+  /* the pictures (page CSS inside the visual) */
+  .sp-screen { width: 100%; height: 100%; display: grid; place-items: center; padding: 20px; box-sizing: border-box; }
+  .sp-screen :global(img) { display: block; width: 100%; height: 100%; object-fit: contain; }
+
+  .sp-timer { display: grid; gap: 12px; width: min(360px, 80%); padding: 24px 26px 26px; border-radius: 16px; background: #0b0c0f; color: #f2f4f7; box-sizing: border-box; }
+  .sp-timer__label { font-size: 13px; color: #9aa1ad; }
+  .sp-timer__time { font: 500 56px/1 var(--font-mono); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+  .sp-timer__bar { height: 4px; border-radius: 4px; background: rgba(255,255,255,.14); overflow: hidden; }
+  .sp-timer__bar i { display: block; width: 33%; height: 100%; background: #ff9f0a; border-radius: 4px; }
+  .sp-timer__warn { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #ffcf80; }
+  .sp-dot { width: 7px; height: 7px; border-radius: 50%; background: #ff9f0a; }
+
+  .sp-slide { position: relative; width: 86%; border: 1px solid rgba(18,21,27,.12); border-radius: 6px; overflow: hidden; }
+  .sp-slide :global(img) { display: block; width: 100%; height: auto; }
+  /* the pointer sits on the Sun of the orbit drawing */
+  .sp-pointer { position: absolute; left: 33.2%; top: 44.9%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%;
+    background: rgba(230, 30, 40, .85); box-shadow: 0 0 0 7px rgba(230, 30, 40, .22), 0 0 22px 6px rgba(230, 30, 40, .35); }
+
+  .sp-curtain { width: 86%; aspect-ratio: 16 / 9; border-radius: 6px; background: #050608; display: flex; align-items: flex-end; padding: 16px; box-sizing: border-box; }
+  .sp-curtain__chip { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #e8eaee; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,.1); }
+  .sp-curtain__sq { width: 12px; height: 9px; border-radius: 2px; background: #e8eaee; }
+
+  .sp-thumbs { width: 86%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
+  .sp-thumb { display: grid; gap: 4px; justify-items: center; font-size: 12px; color: var(--muted); }
+  .sp-thumb :global(img), .sp-thumb__blank { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 4px; border: 1px solid rgba(18,21,27,.12); background: #fff; box-sizing: border-box; }
+  .sp-thumb.is-on :global(img) { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .sp-thumb.is-on small { color: var(--accent); font-weight: 500; }
+  .sp-thumb__blank { padding: 6px 7px; font: 400 11px/1.25 "Latin Modern Sans", "CMU Sans Serif", system-ui, sans-serif; color: #0a5bd3; text-align: left; overflow: hidden; }
+  @media (max-width: 639px) {
+    .sp-timer__time { font-size: 40px; }
+    .sp-thumbs { gap: 8px; } .sp-thumb__blank { font-size: 9px; padding: 4px; }
   }
-  @keyframes lay-notes {
-    0%, 28% { left: 64%; top: 53%; width: 32%; height: 40%; }
-    33%, 61% { left: 4%; top: 53%; width: 32%; height: 40%; }
-    66%, 95% { left: 4%; top: 53%; width: 92%; height: 40%; }
-    100% { left: 64%; top: 53%; width: 32%; height: 40%; }
-  }
-
-  /* Timer */
-  .illo-timer { --p: 1; --c: #fff; }
-  .illo-timer[data-state='yellow'] { --c: #ffd23d; }
-  .illo-timer[data-state='red'] { --c: #ff5a5a; }
-  .ring { width: 190px; height: 190px; transform: rotate(-90deg); }
-  .ring circle { fill: none; stroke-width: 5; }
-  .track { stroke: rgba(255,255,255,.08); }
-  .bar { stroke: var(--c); stroke-linecap: round; stroke-dasharray: 100; stroke-dashoffset: calc(100 - var(--p) * 100); transition: stroke .4s; filter: drop-shadow(0 0 6px var(--c)); }
-  .time { position: absolute; display: flex; flex-direction: column; align-items: center; }
-  .time span { font-size: 40px; font-weight: 300; letter-spacing: -.02em; font-variant-numeric: tabular-nums; color: var(--c); transition: color .4s; }
-  .time small { font-size: 11px; color: var(--text-3); text-transform: uppercase; letter-spacing: .12em; }
-
-  /* Pointer */
-  .illo-pointer .slide-big { width: min(100%, 280px); aspect-ratio: 4 / 3; }
-  .chart { position: absolute; left: 12%; right: 12%; bottom: 14%; height: 52%; display: flex; align-items: flex-end; gap: 9%; border-bottom: 2px solid #cfd6e2; }
-  .chart b { flex: 1; height: var(--h) !important; margin: 0 !important; background: linear-gradient(#5aa9ff, #2b6fe6) !important; border-radius: 3px 3px 0 0 !important; }
-  .ptr { position: absolute; left: 0; top: 0; width: 26px; height: 26px; animation: ptr-move 10s ease-in-out infinite; }
-  .ptr > * { position: absolute; inset: 0; margin: auto; opacity: 0; animation: ptr-style 10s infinite; }
-  .p-dot { width: 14px; height: 14px; border-radius: 50%; background: #ff2d55; box-shadow: 0 0 12px #ff2d55; animation-delay: 0s !important; }
-  .p-circle { width: 26px; height: 26px; border-radius: 50%; border: 3px solid #ff9f0a; animation-delay: -7.5s !important; }
-  .p-target { width: 26px; height: 26px; border-radius: 50%; border: 2px solid #30d158; box-shadow: inset 0 0 0 5px #fff, inset 0 0 0 8px #30d158; animation-delay: -5s !important; }
-  .p-cursor { width: 24px; height: 24px; animation-delay: -2.5s !important; }
-  @keyframes ptr-style { 0%, 22% { opacity: 1; } 25%, 97% { opacity: 0; } 100% { opacity: 1; } }
-  @keyframes ptr-move {
-    0% { transform: translate(40px, 140px); }
-    25% { transform: translate(120px, 100px); }
-    50% { transform: translate(180px, 60px); }
-    75% { transform: translate(230px, 120px); }
-    100% { transform: translate(40px, 140px); }
-  }
-
-  /* Drawing (screenshot) */
-  .tile-shot .shot { position: relative; margin: 24px 24px 22px; border-radius: 14px; overflow: hidden; border: 1px solid var(--border); background: #fff; }
-  .tile-shot .shot :global(img) { width: 100%; display: block; aspect-ratio: 2853 / 1500; object-fit: cover; object-position: top; }
-  .scribble { position: absolute; right: 9%; bottom: 10%; width: 30%; pointer-events: none; }
-  .scribble path { fill: none; stroke: #ff3b8d; stroke-width: 5; stroke-linecap: round; stroke-dasharray: 600; stroke-dashoffset: 600; animation: draw 6s ease-in-out infinite; }
-  @keyframes draw { 0% { stroke-dashoffset: 600; opacity: 1; } 45%, 80% { stroke-dashoffset: 0; opacity: 1; } 95%, 100% { stroke-dashoffset: 0; opacity: 0; } }
-
-  /* Notes */
-  .doc { width: min(100%, 290px); background: #fff; color: #1b1f27; border-radius: 10px; padding: 14px 16px 16px; font-size: 13px; line-height: 1.5; box-shadow: 0 30px 60px -20px rgba(0,0,0,.7); }
-  .doc .toolbar { display: flex; gap: 12px; padding-bottom: 9px; margin-bottom: 9px; border-bottom: 1px solid #e6e9ef; color: #6b7280; font-size: 12px; }
-  .doc ul { margin: 6px 0 0; padding-left: 18px; }
-  .caret { display: inline-block; width: 1.5px; height: 14px; background: #1e6bf5; margin-left: 1px; vertical-align: -2px; animation: blink 1s steps(1) infinite; }
-  @keyframes blink { 50% { opacity: 0; } }
-
-  /* Curtain */
-  .illo-curtain .slide-big { width: min(100%, 280px); aspect-ratio: 4 / 3; }
-  .curtain { position: absolute; inset: 0; background: #000; transform: translateY(-100%); animation: curtain 6s var(--ease) infinite; }
-  @keyframes curtain { 0%, 30% { transform: translateY(-101%); } 45%, 75% { transform: translateY(0); } 90%, 100% { transform: translateY(-101%); } }
-
-  /* Navigator */
-  .thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; width: min(100%, 300px); }
-  .thumb { position: relative; aspect-ratio: 4 / 3; background: #fff; border-radius: 5px; padding: 12% 10%; outline: 2px solid transparent; outline-offset: 2px; animation: thumb 8s infinite; animation-delay: calc(var(--i) * 1s); }
-  .thumb i { display: block; height: 14%; width: 70%; background: #2b6fe6; border-radius: 2px; }
-  .thumb b { display: block; height: 8%; width: 85%; margin-top: 14%; background: #d6dbe4; border-radius: 2px; }
-  .thumb span { position: absolute; right: 4px; bottom: 1px; font-size: 8px; color: #8a93a3; }
-  @keyframes thumb { 0%, 12% { outline-color: var(--blue); } 13%, 100% { outline-color: transparent; } }
 </style>
