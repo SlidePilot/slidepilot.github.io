@@ -5,7 +5,7 @@ const en = {
   meta: {
     title: 'SlidePilot: PDF presenter for Mac, iPad and iPhone',
     description:
-      'Present PDF and LaTeX Beamer slides with notes, a timer, a pointer and drawing, and control them from your iPhone. Free in the App Store and open source.',
+      'Present PDF and LaTeX Beamer slides with notes, a timer, a pointer and drawing, and control them from your iPhone. In the App Store and open source.',
   },
   nav: {
     features: 'Features',
@@ -15,6 +15,7 @@ const en = {
     docs: 'Docs',
     donate: 'Donate',
     download: 'Download on the App Store',
+    downloadShort: 'Download', // the nav button on a phone
     menu: 'Menu',
     language: 'Language',
     skip: 'Skip to content',
@@ -31,10 +32,10 @@ const en = {
     card: ['Remote', 'Your iPhone moves the slides'],
   },
   hero: {
-    pill: 'Free in the App Store',
+    pill: 'In the App Store',
     pillMore: 'macOS, iPadOS and iOS 26',
     title: 'PDF presenter for lectures and talks',
-    lead: 'The audience sees your slide. You see the next one, your notes and the time left. Free for Mac, iPad and iPhone; Pro is a one-time purchase.',
+    lead: 'The audience sees your slide. You see the next one, your notes and the time left. For Mac, iPad and iPhone; Pro is a one-time purchase.',
     primary: 'Download on the App Store',
     secondary: 'Donate to SlidePilot',
     alt: 'SlidePilot on the iPad: a three-minute timer, the clock, notes, the current slide on Kepler’s second law and the next slide',
@@ -178,7 +179,7 @@ const en = {
   },
   close: {
     title: 'Try it before your next talk',
-    text: 'Free in the App Store for Mac, iPad and iPhone.',
+    text: 'In the App Store for Mac, iPad and iPhone.',
   },
   footer: {
     tagline: 'The PDF presenter for Mac, iPad and iPhone.',

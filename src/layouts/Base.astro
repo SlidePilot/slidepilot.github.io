@@ -182,7 +182,7 @@ footer.closing > .wrap { height: auto; }
         </nav>
         <div class="nav__actions">
           <a class="nav__link" href={path(locale, 'donate')}>{d.nav.donate}</a>
-          <a class="btn btn--primary" href={APP_STORE_URL}>{d.nav.download}</a>
+          <a class="btn btn--primary" href={APP_STORE_URL}><span class="nav__cta-full">{d.nav.download}</span><span class="nav__cta-short">{d.nav.downloadShort}</span></a>
         </div>
         <button class="nav__toggle" type="button" aria-expanded="false" aria-label={d.nav.menu}>
           <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true"><path d="M2 5h14M2 13h14" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
@@ -277,6 +277,12 @@ footer.closing > .wrap { height: auto; }
 
 <style>
   .footer__langs { display: inline-flex; gap: var(--s-4); }
+  /* a phone: the bar's button takes the short label, so the menu button keeps its place; the open sheet has room for the full one */
+  .nav__cta-short { display: none; }
+  @media (max-width: 639px) {
+    .nav:not(.is-open) .nav__cta-full { display: none; }
+    .nav:not(.is-open) .nav__cta-short { display: inline; }
+  }
   /* under 360px the bar holds the icon, the App Store button and the menu: the name steps aside */
   @media (max-width: 359px) { .nav__name { display: none; } }
   /* a small laptop: the links need the room, the app icon stands for the name */

@@ -6,7 +6,7 @@ const fr: Dict = {
   meta: {
     title: 'SlidePilot : présentateur PDF pour Mac, iPad et iPhone',
     description:
-      'Présentez vos diapositives PDF et LaTeX Beamer avec notes, minuteur, pointeur et dessin, et pilotez-les depuis votre iPhone. Gratuit dans l’App Store et open source.',
+      'Présentez vos diapositives PDF et LaTeX Beamer avec notes, minuteur, pointeur et dessin, et pilotez-les depuis votre iPhone. Dans l’App Store et open source.',
   },
   nav: {
     features: 'Fonctions',
@@ -16,6 +16,7 @@ const fr: Dict = {
     docs: 'Docs',
     donate: 'Faire un don',
     download: 'Télécharger sur l’App Store',
+    downloadShort: 'Télécharger',
     menu: 'Menu',
     language: 'Langue',
     skip: 'Aller au contenu',
@@ -32,10 +33,10 @@ const fr: Dict = {
     card: ['Télécommande', 'Votre iPhone fait défiler'],
   },
   hero: {
-    pill: 'Gratuit dans l’App Store',
+    pill: 'Dans l’App Store',
     pillMore: 'macOS, iPadOS et iOS 26',
     title: 'Le présentateur PDF pour vos cours',
-    lead: 'Le public voit votre diapositive. Vous voyez la suivante, vos notes et le temps restant. Gratuit sur Mac, iPad et iPhone ; Pro est un achat unique.',
+    lead: 'Le public voit votre diapositive. Vous voyez la suivante, vos notes et le temps restant. Pour Mac, iPad et iPhone ; Pro est un achat unique.',
     primary: 'Télécharger sur l’App Store',
     secondary: 'Faire un don à SlidePilot',
     alt: 'SlidePilot sur iPad : un minuteur de trois minutes, l’heure, les notes, la diapositive actuelle sur la deuxième loi de Kepler et la suivante',
@@ -179,7 +180,7 @@ const fr: Dict = {
   },
   close: {
     title: 'Essayez-le avant votre prochain cours',
-    text: 'Gratuit dans l’App Store pour Mac, iPad et iPhone.',
+    text: 'Dans l’App Store pour Mac, iPad et iPhone.',
   },
   footer: {
     tagline: 'Le présentateur PDF pour Mac, iPad et iPhone.',
