@@ -121,7 +121,7 @@ const en = {
       price: 'Free',
       priceNote: 'Pro: one-time purchase',
       items: [
-        'Audience screen and remote: 3-minute trial each',
+        'Audience screen and remote: 5-minute trial each',
         'Pro lifts the time limit on all your devices',
         'Updates arrive on their own',
         'Family Sharing',
@@ -152,8 +152,8 @@ const en = {
         a: 'Mac with macOS 26, iPad with iPadOS 26 and iPhone with iOS 26 or later.',
       },
       {
-        q: 'What does the 3-minute trial mean?',
-        a: 'Without Pro, each audience screen and each remote session in the App Store version runs for 3 minutes. Everything on your own screen works without a limit.',
+        q: 'What does the 5-minute trial mean?',
+        a: 'Without Pro, each audience screen and each remote session in the App Store version runs for 5 minutes. Everything on your own screen works without a limit.',
       },
       {
         q: 'App Store or GitHub: what is the difference?',

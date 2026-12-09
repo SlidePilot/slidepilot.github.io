@@ -122,7 +122,7 @@ const fr: Dict = {
       price: 'Gratuit',
       priceNote: 'Pro : achat unique',
       items: [
-        'Écran du public et télécommande : 3 minutes d’essai chacun',
+        'Écran du public et télécommande : 5 minutes d’essai chacun',
         'Pro lève la limite sur tous vos appareils',
         'Mises à jour automatiques',
         'Partage familial',
@@ -153,8 +153,8 @@ const fr: Dict = {
         a: 'Mac avec macOS 26, iPad avec iPadOS 26 et iPhone avec iOS 26 ou version ultérieure.',
       },
       {
-        q: 'Que signifie l’essai de 3 minutes ?',
-        a: 'Sans Pro, dans la version App Store, chaque sortie vers le public et chaque session de télécommande dure 3 minutes. Tout ce qui se passe sur votre écran reste illimité.',
+        q: 'Que signifie l’essai de 5 minutes ?',
+        a: 'Sans Pro, dans la version App Store, chaque sortie vers le public et chaque session de télécommande dure 5 minutes. Tout ce qui se passe sur votre écran reste illimité.',
       },
       {
         q: 'App Store ou GitHub : quelle différence ?',
