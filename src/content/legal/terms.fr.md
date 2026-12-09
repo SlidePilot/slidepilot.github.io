@@ -10,7 +10,7 @@ SlidePilot est open source. Le code source est publié sous la [GNU General Publ
 
 **Téléchargement gratuit pour Mac :** l’app Mac peut être téléchargée gratuitement sur GitHub. Elle s’utilise sans limite et est fournie sans mises à jour automatiques.
 
-**App Store :** SlidePilot est disponible gratuitement pour Mac, iPad et iPhone sur l’App Store d’Apple. La version App Store est en outre soumise au [contrat de licence utilisateur final standard (EULA) d’Apple](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/). Sans l’achat intégré « SlidePilot Pro », la sortie pour le public (écran externe, AirPlay, fenêtre de présentation) et la télécommande sont limitées à 3 minutes par session.
+**App Store :** SlidePilot est disponible gratuitement pour Mac, iPad et iPhone sur l’App Store d’Apple. La version App Store est en outre soumise au [contrat de licence utilisateur final standard (EULA) d’Apple](https://www.apple.com/legal/internet-services/itunes/dev/stdeula/). Sans l’achat intégré « SlidePilot Pro », la sortie pour le public (écran externe, AirPlay, fenêtre de présentation) et la télécommande sont limitées à 5 minutes par session.
 
 ## 4. Achat intégré SlidePilot Pro
 

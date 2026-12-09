@@ -122,7 +122,7 @@ const de: Dict = {
       price: 'Kostenlos',
       priceNote: 'Pro: einmaliger Kauf',
       items: [
-        'Publikumsbildschirm und Fernsteuerung je 3 Minuten testen',
+        'Publikumsbildschirm und Fernsteuerung je 5 Minuten testen',
         'Pro hebt das Zeitlimit auf all deinen Geräten auf',
         'Updates kommen von selbst',
         'Familienfreigabe',
@@ -153,8 +153,8 @@ const de: Dict = {
         a: 'Auf dem Mac mit macOS 26, dem iPad mit iPadOS 26 und dem iPhone mit iOS 26 oder neuer.',
       },
       {
-        q: 'Was bedeutet der 3-Minuten-Test?',
-        a: 'Ohne Pro läuft in der App-Store-Version jede Ausgabe ans Publikum und jede Fernsteuerung 3 Minuten. Alles auf deinem eigenen Bildschirm funktioniert ohne Limit.',
+        q: 'Was bedeutet der 5-Minuten-Test?',
+        a: 'Ohne Pro läuft in der App-Store-Version jede Ausgabe ans Publikum und jede Fernsteuerung 5 Minuten. Alles auf deinem eigenen Bildschirm funktioniert ohne Limit.',
       },
       {
         q: 'App Store oder GitHub: Was ist der Unterschied?',
