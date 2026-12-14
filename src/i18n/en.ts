@@ -74,6 +74,7 @@ const en = {
     facts: [
       'Notes from “show notes on second screen”',
       'Moves by frame and skips the overlay steps',
+      'All overlay steps of a frame share one note',
       'Reloads after you compile and stays on the slide',
       'Links and embedded videos work',
     ],

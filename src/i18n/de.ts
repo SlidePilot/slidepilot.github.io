@@ -75,6 +75,7 @@ const de: Dict = {
     facts: [
       'Notizen aus „show notes on second screen“',
       'Springt frameweise und überspringt die Overlay-Schritte',
+      'Alle Overlay-Schritte eines Frames teilen sich eine Notiz',
       'Lädt nach dem Kompilieren neu und bleibt auf der Folie',
       'Links und eingebettete Videos funktionieren',
     ],

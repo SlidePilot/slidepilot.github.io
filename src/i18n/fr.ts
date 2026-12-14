@@ -75,6 +75,7 @@ const fr: Dict = {
     facts: [
       'Notes avec « show notes on second screen »',
       'Avance par frame et saute les étapes des overlays',
+      'Toutes les étapes d’un frame partagent la même note',
       'Se recharge après la compilation et reste sur la diapositive',
       'Liens et vidéos intégrées fonctionnent',
     ],
