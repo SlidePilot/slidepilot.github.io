@@ -32,8 +32,6 @@ const en = {
     card: ['Remote', 'Your iPhone moves the slides'],
   },
   hero: {
-    pill: 'In the App Store',
-    pillMore: 'macOS, iPadOS and iOS 26',
     title: 'PDF presenter for lectures and talks',
     lead: 'The audience sees your slide. You see the next one, your notes and the time left. For Mac, iPad and iPhone; Pro is a one-time purchase.',
     primary: 'Download on the App Store',

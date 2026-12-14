@@ -33,8 +33,6 @@ const de: Dict = {
     card: ['Fernsteuerung', 'Dein iPhone blättert die Folien'],
   },
   hero: {
-    pill: 'Im App Store',
-    pillMore: 'macOS, iPadOS und iOS 26',
     title: 'PDF-Presenter für Vorlesung und Vortrag',
     lead: 'Das Publikum sieht deine Folie. Du siehst die nächste, deine Notizen und die verbleibende Zeit. Für Mac, iPad und iPhone; Pro ist ein einmaliger Kauf.',
     primary: 'Im App Store laden',

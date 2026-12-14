@@ -147,7 +147,7 @@ const items = [
   .sp-feat__t p { margin: 4px 0 0; color: var(--muted); max-width: 46ch; }
 
   /* the shared look of every picture: a white sheet with a hairline, no coloured ground */
-  .sp-feat__visual { display: grid; place-items: center; background: #fff; border: 1px solid rgba(18,21,27,.08); border-radius: 20px;
+  .sp-feat__visual { display: grid; place-items: center; background: var(--sp-sheet); border: 1px solid var(--line); border-radius: 20px;
     box-shadow: 0 1px 2px rgba(18,21,27,.04), 0 24px 48px -32px rgba(18,21,27,.25); overflow: hidden; }
 
   /* desktop: list left, one frame right; the picked tool's picture fades in */
@@ -164,8 +164,8 @@ const items = [
   @media (min-width: 1024px) {
     .sp-feat { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); column-gap: var(--gutter, 32px); }
     .sp-feat__list { grid-column: 1; align-content: start; }
-    .sp-feat__item:hover .sp-feat__btn { background: rgba(18,21,27,.035); }
-    .sp-feat__item.is-on .sp-feat__btn { background: #fff; box-shadow: 0 0 0 1px rgba(18,21,27,.08), 0 8px 24px -16px rgba(18,21,27,.25); }
+    .sp-feat__item:hover .sp-feat__btn { background: color-mix(in oklab, var(--ink) 4%, transparent); }
+    .sp-feat__item.is-on .sp-feat__btn { background: var(--sp-sheet); box-shadow: 0 0 0 1px var(--line), 0 8px 24px -16px rgba(18,21,27,.25); }
     .sp-feat__item.is-on .sp-feat__n { color: var(--accent); }
     .sp-feat__visual { position: absolute; top: 0; bottom: 0; right: 0; width: calc((100% - var(--gutter, 32px)) * 7 / 12);
       opacity: 0; visibility: hidden; transform: translateY(6px); transition: opacity 320ms ease, transform 420ms cubic-bezier(.2,.7,.2,1), visibility 0s 320ms; }

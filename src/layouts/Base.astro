@@ -45,7 +45,9 @@ const m = d.nav.menuItems;
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{pageTitle}</title>
     <meta name="description" content={pageDescription} />
-    <meta name="theme-color" content="#f6f7f9" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="theme-color" content="#f6f7f9" media="(prefers-color-scheme: light)" />
+    <meta name="theme-color" content="#0d0f13" media="(prefers-color-scheme: dark)" />
     {page !== '404' && <link rel="canonical" href={canonical} />}
     {unlisted ? (
       <meta name="robots" content="noindex, nofollow" />
@@ -107,6 +109,20 @@ const m = d.nav.menuItems;
   --display-tracking-xl: -0.04em;
   --display-stretch: 104%;
   --ly-scale: 0.96;
+  /* the white sheets (the pairing card) and the grey inside them */
+  --sp-sheet: #ffffff; --sp-sheet-2: #f6f7f9; --sp-lead: #485060;
+}
+/* dark mode follows the system: a near-black cool ground, the logo's blue lifted so links read on it,
+   the sand panels turned to a warm dark brown */
+@media (prefers-color-scheme: dark) {
+  :root {
+    --p-bg: #0d0f13; --p-surface: #171a20; --p-ink: #eef0f4; --p-muted: #9aa2b1;
+    --p-accent: #5b9bff; --p-accent-ink: #0d0f13; --p-action: #1f6bff; --p-action-ink: #ffffff;
+    --p-inv-bg: #1c2028; --p-inv-surface: #252a33; --p-inv-ink: #eef0f4; --p-inv-muted: #9aa2b1;
+    --p-inv-accent: #5b9bff; --p-inv-accent-ink: #0d0f13; --p-inv-action: #1f6bff; --p-inv-action-ink: #ffffff;
+    --ground-bg: #2a2520; --ground-surface: #352f28; --ground-ink: #efe7da; --ground-muted: #b5aa99; --ground-accent: #c39463;
+    --sp-sheet: #171a20; --sp-sheet-2: #0f1216; --sp-lead: #b4bbc8;
+  }
 }
     </style>
     <style is:inline>
@@ -120,6 +136,7 @@ const m = d.nav.menuItems;
      - sand is warmth in the picture layer only: the low ground of the hero's relief and its grain. It never
        fills a button, card or panel, so it never pulls the eye from the blue. */
   --sand: #e9dcc6; --sand-soft: #f3ece0; }
+@media (prefers-color-scheme: dark) { :root { --sand: #3a3127; --sand-soft: #2a241e; } }
 @media (max-width: 1023px) { :root { --sp-pad: 80px; } }
 @media (max-width: 639px) { :root { --sp-pad: 60px; } }
 main > :is(section, .section):not(.hero) { height: auto; min-height: 0; padding: var(--sp-pad) 0; }
