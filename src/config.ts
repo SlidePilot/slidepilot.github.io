@@ -1,6 +1,6 @@
-// Central links. Replace APP_STORE_URL with the real link once the app is live
-// (format: https://apps.apple.com/app/slidepilot/id<APP_ID>).
-export const APP_STORE_URL = 'https://apps.apple.com/app/slidepilot/id0000000000';
+// Central links. APP_STORE_URL has no country code, so Apple sends every visitor
+// to their own storefront. One listing (universal purchase) covers Mac, iPad and iPhone.
+export const APP_STORE_URL = 'https://apps.apple.com/app/slidepilot/id6833853950';
 export const GITHUB_URL = 'https://github.com/SlidePilot/SlidePilot-Universal';
 export const GITHUB_DOWNLOAD_URL = `${GITHUB_URL}/releases/latest`;
 export const GITHUB_RELEASES_URL = `${GITHUB_URL}/releases`;
