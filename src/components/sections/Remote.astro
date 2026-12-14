@@ -45,14 +45,14 @@ const r = d.remote;
   .sp-steps { display: grid; gap: var(--s-5); list-style: none; padding: 0; margin: var(--s-6) 0 0; }
   .sp-steps li { display: grid; grid-template-columns: 28px 1fr; gap: var(--s-3); }
   .sp-steps__n { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; font: 500 13px/1 var(--font-mono);
-    color: var(--accent); background: rgba(0,87,240,.08); }
+    color: var(--accent); background: color-mix(in oklab, var(--accent) 12%, transparent); }
   .sp-steps h3 { font: 500 var(--t-lead, 19px)/1.4 var(--font-text); letter-spacing: -0.01em; margin: 0; }
   .sp-steps p { margin: 4px 0 0; color: var(--muted); max-width: 46ch; }
 
   /* the pairing: two devices showing the same code, joined by a quiet pulse */
   .sp-pair { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: var(--s-4); padding: clamp(24px, 4vw, 48px);
-    border-radius: 24px; background: #fff; border: 1px solid rgba(18,21,27,.08); box-shadow: 0 24px 48px -32px rgba(18,21,27,.25); }
-  .sp-pair__card { display: grid; gap: 10px; padding: 20px; border-radius: 16px; background: #f6f7f9; border: 1px solid rgba(18,21,27,.06); }
+    border-radius: 24px; background: var(--sp-sheet); border: 1px solid var(--line); box-shadow: 0 24px 48px -32px rgba(18,21,27,.25); }
+  .sp-pair__card { display: grid; gap: 10px; padding: 20px; border-radius: 16px; background: var(--sp-sheet-2); border: 1px solid var(--line); }
   .sp-pair__who { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 500; }
   .sp-pair__label { font-size: 13px; color: var(--muted); }
   .sp-pair__code { font: 500 clamp(26px, 3vw, 36px)/1 var(--font-mono); letter-spacing: .02em; color: var(--accent); font-variant-numeric: tabular-nums; white-space: nowrap; }

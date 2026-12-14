@@ -53,6 +53,8 @@ const p = d.pricing;
 </section>
 
 <style>
+  /* the Apple and GitHub marks are black: white on the dark ground */
+  @media (prefers-color-scheme: dark) { .ic-ink { filter: invert(1); } }
   .sp-plan { display: flex; align-items: center; gap: var(--s-3); }
   .sp-plan h3 { margin: 0; }
   .sp-plan .badge { margin-left: auto; }

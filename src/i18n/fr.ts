@@ -33,8 +33,6 @@ const fr: Dict = {
     card: ['Télécommande', 'Votre iPhone fait défiler'],
   },
   hero: {
-    pill: 'Dans l’App Store',
-    pillMore: 'macOS, iPadOS et iOS 26',
     title: 'Le présentateur PDF pour vos cours',
     lead: 'Le public voit votre diapositive. Vous voyez la suivante, vos notes et le temps restant. Pour Mac, iPad et iPhone ; Pro est un achat unique.',
     primary: 'Télécharger sur l’App Store',
