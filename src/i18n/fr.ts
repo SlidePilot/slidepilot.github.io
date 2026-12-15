@@ -55,17 +55,17 @@ const fr: Dict = {
     },
     pointer: {
       title: 'Pointe pour vous',
-      text: 'Un point, un cercle ou le curseur, visible sur l’écran du public.',
+      text: 'Un point, un cercle ou le curseur, visible sur l’écran du public. Zoomez sur la diapositive et le public zoome avec vous.',
       alt: 'La diapositive sur la deuxième loi de Kepler avec le pointeur sur le Soleil',
     },
     curtain: {
       title: 'Masque les diapositives',
-      text: 'Un clic met l’écran du public au noir pour une pause ou une question.',
+      text: 'Un clic met l’écran du public au noir pour une question ou le fige sur la diapositive actuelle. Pendant une pause, le public voit un compte à rebours.',
       label: 'Écran du public masqué',
     },
     overview: {
       title: 'Va à n’importe quelle page',
-      text: 'L’aperçu montre toutes les pages. Un clic, et le public la voit.',
+      text: 'Toutes les diapositives en grille, en liste ou selon le plan du PDF, et une recherche dans leur texte. Un clic, et le public la voit.',
       alt: 'Aperçu des diapositives sur les lois de Kepler',
     },
   },
@@ -74,6 +74,8 @@ const fr: Dict = {
     text: 'SlidePilot lit les notes que Beamer place sur le second écran et ne les montre qu’à vous. Tout autre PDF fonctionne de la même façon.',
     facts: [
       'Notes avec « show notes on second screen »',
+      'Avance par frame et saute les étapes des overlays',
+      'Toutes les étapes d’un frame partagent la même note',
       'Se recharge après la compilation et reste sur la diapositive',
       'Liens et vidéos intégrées fonctionnent',
     ],
@@ -98,7 +100,7 @@ const fr: Dict = {
       },
       {
         title: 'Notes et minuteur avec vous',
-        text: 'Vos notes et le temps vous suivent. Les appareils se connectent directement et de façon chiffrée sur votre réseau local.',
+        text: 'Vos notes et le minuteur vous suivent : lancez-le, arrêtez-le ou réglez-le depuis le téléphone, qui vibre quand le temps presse. Les appareils se connectent directement et de façon chiffrée sur votre réseau local.',
         alt: 'SlidePilot sur un second appareil avec minuteur, heure, notes et les deux diapositives',
       },
     ],
@@ -144,7 +146,7 @@ const fr: Dict = {
     items: [
       {
         q: 'Mes diapositives doivent-elles venir de Beamer ?',
-        a: 'Non. SlidePilot ouvre tout PDF. Les diapositives Beamer ont des extras comme les notes sur le second écran.',
+        a: 'Non. SlidePilot ouvre tout PDF. Les diapositives Beamer ont des extras comme les notes sur le second écran et la navigation par frame. Les notes repositionnables de tout PDF deviennent vos notes.',
       },
       {
         q: 'Sur quels appareils SlidePilot fonctionne-t-il ?',

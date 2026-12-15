@@ -54,17 +54,17 @@ const en = {
     },
     pointer: {
       title: 'Points for you',
-      text: 'A dot, a circle or the cursor, shown on the audience screen.',
+      text: 'A dot, a circle or the cursor, shown on the audience screen. Zoom into the slide and the audience zooms with you.',
       alt: 'The slide on Kepler’s second law with a pointer on the Sun',
     },
     curtain: {
       title: 'Hides the slides',
-      text: 'One click turns the audience screen black for a break or a question.',
+      text: 'One click turns the audience screen black for a question or freezes it on the current slide. For a break, the audience sees a countdown.',
       label: 'Audience screen hidden',
     },
     overview: {
       title: 'Jumps to any slide',
-      text: 'The slide overview shows every page. Click one and the audience sees it.',
+      text: 'See every slide as a grid, a list or the PDF’s outline, or search the slide text. Click one and the audience sees it.',
       alt: 'Slide overview with the slides on Kepler’s laws',
     },
   },
@@ -73,6 +73,8 @@ const en = {
     text: 'SlidePilot reads the notes Beamer places on the second screen and shows them only to you. Any other PDF works the same way.',
     facts: [
       'Notes from “show notes on second screen”',
+      'Moves by frame and skips the overlay steps',
+      'All overlay steps of a frame share one note',
       'Reloads after you compile and stays on the slide',
       'Links and embedded videos work',
     ],
@@ -97,7 +99,7 @@ const en = {
       },
       {
         title: 'Notes and timer with you',
-        text: 'Your notes and the time travel with you. The devices connect directly and encrypted over your local network.',
+        text: 'Your notes and the timer travel with you: start, stop or set it from the phone, which vibrates when time runs short. The devices connect directly and encrypted over your local network.',
         alt: 'SlidePilot on a second device with timer, clock, notes and both slides',
       },
     ],
@@ -143,7 +145,7 @@ const en = {
     items: [
       {
         q: 'Do my slides have to come from LaTeX Beamer?',
-        a: 'No. SlidePilot opens any PDF. Beamer slides get extras such as notes on the second screen.',
+        a: 'No. SlidePilot opens any PDF. Beamer slides get extras such as notes on the second screen and moving by frame. Sticky notes in any PDF show up as your notes.',
       },
       {
         q: 'Which devices does SlidePilot run on?',

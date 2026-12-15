@@ -55,17 +55,17 @@ const de: Dict = {
     },
     pointer: {
       title: 'Zeigt für dich',
-      text: 'Ein Punkt, ein Kreis oder der Mauszeiger, sichtbar auf dem Publikumsbildschirm.',
+      text: 'Ein Punkt, ein Kreis oder der Mauszeiger, sichtbar auf dem Publikumsbildschirm. Zoomst du in die Folie, zoomt das Publikum mit.',
       alt: 'Folie zu Keplers zweitem Gesetz mit dem Pointer auf der Sonne',
     },
     curtain: {
       title: 'Blendet die Folien aus',
-      text: 'Ein Klick schaltet den Publikumsbildschirm für Pausen und Fragen schwarz.',
+      text: 'Ein Klick schaltet den Publikumsbildschirm für Fragen schwarz oder friert ihn auf der aktuellen Folie ein. In der Pause sieht das Publikum einen Countdown.',
       label: 'Publikumsbildschirm ausgeblendet',
     },
     overview: {
       title: 'Springt zu jeder Folie',
-      text: 'Die Folienübersicht zeigt alle Seiten. Ein Klick, und das Publikum sieht sie.',
+      text: 'Alle Folien als Raster, als Liste oder nach der Gliederung des PDFs, dazu eine Suche im Folientext. Ein Klick, und das Publikum sieht sie.',
       alt: 'Folienübersicht mit den Folien zu Keplers Gesetzen',
     },
   },
@@ -74,6 +74,8 @@ const de: Dict = {
     text: 'SlidePilot liest die Notizen, die Beamer auf den zweiten Bildschirm legt, und zeigt sie nur dir. Jedes andere PDF funktioniert genauso.',
     facts: [
       'Notizen aus „show notes on second screen“',
+      'Springt frameweise und überspringt die Overlay-Schritte',
+      'Alle Overlay-Schritte eines Frames teilen sich eine Notiz',
       'Lädt nach dem Kompilieren neu und bleibt auf der Folie',
       'Links und eingebettete Videos funktionieren',
     ],
@@ -98,7 +100,7 @@ const de: Dict = {
       },
       {
         title: 'Notizen und Timer dabei',
-        text: 'Deine Notizen und die Zeit wandern mit. Die Geräte verbinden sich direkt und verschlüsselt im lokalen Netzwerk.',
+        text: 'Deine Notizen und der Timer wandern mit: Starte, stoppe oder stell ihn vom Handy aus, das vibriert, wenn die Zeit knapp wird. Die Geräte verbinden sich direkt und verschlüsselt im lokalen Netzwerk.',
         alt: 'SlidePilot auf einem zweiten Gerät mit Timer, Uhrzeit, Notizen und beiden Folien',
       },
     ],
@@ -144,7 +146,7 @@ const de: Dict = {
     items: [
       {
         q: 'Müssen meine Folien aus LaTeX Beamer kommen?',
-        a: 'Nein. SlidePilot öffnet jedes PDF. Beamer-Folien bekommen Extras wie Notizen auf dem zweiten Bildschirm.',
+        a: 'Nein. SlidePilot öffnet jedes PDF. Beamer-Folien bekommen Extras wie Notizen auf dem zweiten Bildschirm und das Springen nach Frames. Haftnotizen in jedem PDF erscheinen als deine Notizen.',
       },
       {
         q: 'Auf welchen Geräten läuft SlidePilot?',
