@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="utf-8"?>
+<rss xmlns:sparkle="http://www.andymatuschak.org/xml-namespaces/sparkle" version="2.0">
+    <channel>
+        <title>SlidePilot</title>
+        <!--
+            Update feed of SlidePilot 1.x (Sparkle 1.26, SUFeedURL
+            https://slidepilotapp.com/updates/versions.xml). Information-only
+            item: no enclosure, so Sparkle shows the update alert with a
+            "Learn More…" button that opens <link> instead of downloading
+            anything. Shown to every 1.x user (no minimumSystemVersion).
+        -->
+        <item>
+            <title>SlidePilot 2.0</title>
+            <pubDate>Sat, 28 Nov 2026 12:00:00 +0100</pubDate>
+            <sparkle:version>2.0</sparkle:version>
+            <sparkle:shortVersionString>2.0</sparkle:shortVersionString>
+            <link>https://slidepilot.github.io/new-beginnings/</link>
+            <description><![CDATA[
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 13px -apple-system, system-ui, sans-serif; line-height: 1.45; margin: 14px 16px; color: #1d1d1f; }
+  h1 { font-size: 20px; font-weight: 700; margin: 0 0 2px; }
+  .sub { color: #6e6e73; margin: 0 0 14px; }
+  p { margin: 0 0 10px; }
+  .note { border-left: 3px solid #0a84ff; padding: 6px 10px; margin: 14px 0; background: rgba(10,132,255,.08); border-radius: 0 6px 6px 0; }
+  a { color: #0a64d6; text-decoration: none; font-weight: 600; }
+  a:hover { text-decoration: underline; }
+  .site { margin-top: 16px; color: #6e6e73; font-size: 12px; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #f5f5f7; }
+    .sub, .site { color: #a1a1a6; }
+    a { color: #4ba1ff; }
+    .note { background: rgba(10,132,255,.16); }
+  }
+</style>
+<h1>The new SlidePilot is here</h1>
+<p class="sub">Rebuilt from the ground up for Mac, iPad and iPhone.</p>
+<p>The new SlidePilot is a completely new app and is available on the App Store. It requires macOS 26 or iPadOS 26.</p>
+<p>This version can't update itself to the new app and will not receive further updates.</p>
+<div class="note">Please take a few minutes to read this blog post: it explains everything you need to know about the switch.<br><a href="https://slidepilot.github.io/new-beginnings/">Read the blog post →</a></div>
+<p class="site">More at <a href="https://slidepilotapp.com/">slidepilotapp.com</a></p>
+]]></description>
+            <description xml:lang="de"><![CDATA[
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 13px -apple-system, system-ui, sans-serif; line-height: 1.45; margin: 14px 16px; color: #1d1d1f; }
+  h1 { font-size: 20px; font-weight: 700; margin: 0 0 2px; }
+  .sub { color: #6e6e73; margin: 0 0 14px; }
+  p { margin: 0 0 10px; }
+  .note { border-left: 3px solid #0a84ff; padding: 6px 10px; margin: 14px 0; background: rgba(10,132,255,.08); border-radius: 0 6px 6px 0; }
+  a { color: #0a64d6; text-decoration: none; font-weight: 600; }
+  a:hover { text-decoration: underline; }
+  .site { margin-top: 16px; color: #6e6e73; font-size: 12px; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #f5f5f7; }
+    .sub, .site { color: #a1a1a6; }
+    a { color: #4ba1ff; }
+    .note { background: rgba(10,132,255,.16); }
+  }
+</style>
+<h1>Das neue SlidePilot ist da</h1>
+<p class="sub">Von Grund auf neu entwickelt für Mac, iPad und iPhone.</p>
+<p>Das neue SlidePilot ist eine komplett neue App und im App Store erhältlich. Es benötigt macOS 26 oder iPadOS 26.</p>
+<p>Diese Version kann sich nicht selbst auf die neue App aktualisieren und erhält keine Updates mehr.</p>
+<div class="note">Bitte nimm dir ein paar Minuten für diesen Blogpost: Er erklärt alles, was du zum Wechsel wissen musst.<br><a href="https://slidepilot.github.io/new-beginnings/">Zum Blogpost →</a></div>
+<p class="site">Mehr auf <a href="https://slidepilotapp.com/">slidepilotapp.com</a></p>
+]]></description>
+            <description xml:lang="fr"><![CDATA[
+<style>
+  :root { color-scheme: light dark; }
+  body { font: 13px -apple-system, system-ui, sans-serif; line-height: 1.45; margin: 14px 16px; color: #1d1d1f; }
+  h1 { font-size: 20px; font-weight: 700; margin: 0 0 2px; }
+  .sub { color: #6e6e73; margin: 0 0 14px; }
+  p { margin: 0 0 10px; }
+  .note { border-left: 3px solid #0a84ff; padding: 6px 10px; margin: 14px 0; background: rgba(10,132,255,.08); border-radius: 0 6px 6px 0; }
+  a { color: #0a64d6; text-decoration: none; font-weight: 600; }
+  a:hover { text-decoration: underline; }
+  .site { margin-top: 16px; color: #6e6e73; font-size: 12px; }
+  @media (prefers-color-scheme: dark) {
+    body { color: #f5f5f7; }
+    .sub, .site { color: #a1a1a6; }
+    a { color: #4ba1ff; }
+    .note { background: rgba(10,132,255,.16); }
+  }
+</style>
+<h1>Le nouveau SlidePilot est arrivé</h1>
+<p class="sub">Entièrement repensé pour Mac, iPad et iPhone.</p>
+<p>Le nouveau SlidePilot est une toute nouvelle app, disponible sur l'App Store. Il nécessite macOS 26 ou iPadOS 26.</p>
+<p>Cette version ne peut pas se mettre à jour vers la nouvelle app et ne recevra plus de mises à jour.</p>
+<div class="note">Prenez quelques minutes pour lire cet article de blog : il explique tout ce qu'il faut savoir sur ce changement.<br><a href="https://slidepilot.github.io/new-beginnings/">Lire l'article →</a></div>
+<p class="site">Plus d'informations sur <a href="https://slidepilotapp.com/">slidepilotapp.com</a></p>
+]]></description>
+        </item>
+    </channel>
+</rss>
