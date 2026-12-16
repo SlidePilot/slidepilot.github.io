@@ -1,7 +1,6 @@
 ---
 import Base from '../../layouts/Base.astro';
 import '../../styles/page.css';
-import AppIcon from '../../components/AppIcon.astro';
 import { t, localePaths, type Locale } from '../../i18n';
 import { APP_STORE_URL, GITHUB_URL, PAYPAL_BUTTON_ID } from '../../config';
 
@@ -12,57 +11,108 @@ const p = d.donate;
 const paypalLocale = { en: 'en_US', de: 'de_DE', fr: 'fr_FR' }[locale];
 ---
 <Base locale={locale} page="donate" title={p.metaTitle} description={p.metaDescription}>
-  <article class="sp-page">
+  <article class="sp-page sp-donate">
     <div class="wrap">
-      <header class="sp-page__head">
-        <AppIcon size={56} />
-        <h1>{p.title}</h1>
-        <p class="t-lead">{p.lead}</p>
-        <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
-          <input type="hidden" name="cmd" value="_s-xclick" />
-          <input type="hidden" name="hosted_button_id" value={PAYPAL_BUTTON_ID} />
-          <input type="hidden" name="lc" value={paypalLocale} />
-          <button type="submit" class="btn btn--primary btn--lg">{p.button}</button>
-        </form>
-        <p class="t-small muted">{p.secure}</p>
+      <!-- The ask: the reason on the left line, the one action in its own panel beside it. -->
+      <header class="sp-donate__hero">
+        <div class="sp-donate__intro">
+          <h1>{p.title}</h1>
+          <p class="t-lead">{p.lead}</p>
+        </div>
+        <div class="sp-donate__panel">
+          <span class="sp-donate__heart" aria-hidden="true">
+            <svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.6-9.3-9.4C1.5 7.8 3.6 4.5 7 4.5c2 0 3.6 1.1 5 2.9 1.4-1.8 3-2.9 5-2.9 3.4 0 5.5 3.3 4.3 6.6-1.8 4.8-9.3 9.4-9.3 9.4z" fill="currentColor" /></svg>
+          </span>
+          <p class="sp-donate__amount">{p.amount}</p>
+          <form action="https://www.paypal.com/cgi-bin/webscr" method="post" target="_top">
+            <input type="hidden" name="cmd" value="_s-xclick" />
+            <input type="hidden" name="hosted_button_id" value={PAYPAL_BUTTON_ID} />
+            <input type="hidden" name="lc" value={paypalLocale} />
+            <button type="submit" class="btn btn--primary sp-donate__btn">{p.button}</button>
+          </form>
+          <p class="t-small muted">{p.secure}</p>
+        </div>
       </header>
 
-      <h2 class="sp-sub">{p.whereTitle}</h2>
-      <div class="grid">
-        {p.where.map((w) => (
-          <article class="card span-4 m-nolift">
-            <h3>{w.title}</h3>
-            <p>{w.text}</p>
-          </article>
-        ))}
-      </div>
+      <section class="sp-donate__block" aria-labelledby="where-h">
+        <h2 id="where-h">{p.whereTitle}</h2>
+        <ol class="sp-donate__where">
+          {p.where.map((w, i) => (
+            <li>
+              <span class="sp-donate__n">{String(i + 1).padStart(2, '0')}</span>
+              <h3>{w.title}</h3>
+              <p>{w.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
 
-      <h2 class="sp-sub">{p.otherTitle}</h2>
-      <div class="grid">
-        <article class="card span-4 m-nolift">
-          <h3>{p.other[0].title}</h3>
-          <p>{p.other[0].text}</p>
-          <a class="btn btn--secondary" href={APP_STORE_URL}>{p.other[0].cta}</a>
-        </article>
-        <article class="card span-4 m-nolift">
-          <h3>{p.other[1].title}</h3>
-          <p>{p.other[1].text}</p>
-          <button class="btn btn--secondary" type="button" data-share data-share-text={d.pricing.shareText} data-copied={d.pricing.copied}><span data-label>{p.other[1].cta}</span></button>
-        </article>
-        <article class="card span-4 m-nolift">
-          <h3>{p.other[2].title}</h3>
-          <p>{p.other[2].text}</p>
-          <a class="link" href={GITHUB_URL}>{p.other[2].cta}</a>
-        </article>
-      </div>
-      <p class="sp-thanks">{p.thanks}</p>
+      <section class="sp-donate__block" aria-labelledby="other-h">
+        <h2 id="other-h">{p.otherTitle}</h2>
+        <div class="sp-donate__other">
+          <article class="card m-nolift">
+            <h3>{p.other[0].title}</h3>
+            <p>{p.other[0].text}</p>
+            <a class="btn btn--secondary" href={APP_STORE_URL}>{p.other[0].cta}</a>
+          </article>
+          <article class="card m-nolift">
+            <h3>{p.other[1].title}</h3>
+            <p>{p.other[1].text}</p>
+            <button class="btn btn--secondary" type="button" data-share data-share-text={d.pricing.shareText} data-copied={d.pricing.copied}><span data-label>{p.other[1].cta}</span></button>
+          </article>
+          <article class="card m-nolift">
+            <h3>{p.other[2].title}</h3>
+            <p>{p.other[2].text}</p>
+            <a class="btn btn--secondary" href={GITHUB_URL}>{p.other[2].cta}</a>
+          </article>
+        </div>
+      </section>
+
+      <p class="sp-donate__thanks">{p.thanks}</p>
     </div>
   </article>
 </Base>
 
 <style>
-  .sp-sub { font-size: var(--t-h3, 28px); margin: var(--s-7, 64px) 0 var(--s-5, 32px); }
-  .card { display: grid; align-content: start; justify-items: start; gap: var(--s-3); }
-  .card > :is(.btn, .link) { margin-top: var(--s-3); }
-  .sp-thanks { margin-top: var(--s-7, 64px); color: var(--muted); }
+  /* hero: text on the left line, the donation panel beside it (stacked below 900px) */
+  .sp-donate__hero { display: grid; grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); gap: var(--s-8);
+    align-items: center; padding-bottom: var(--s-9); border-bottom: 1px solid var(--line); }
+  .sp-donate__intro { display: grid; gap: var(--s-5); }
+  .sp-donate__intro h1 { font-size: var(--t-h1); line-height: 1.05; max-width: 14ch; }
+  .sp-donate__intro .t-lead { color: var(--muted); max-width: 52ch; }
+
+  .sp-donate__panel { display: grid; justify-items: start; gap: var(--s-4); padding: var(--s-7);
+    border-radius: var(--r-lg); background: var(--surface); border: 1px solid var(--line); }
+  .sp-donate__heart { display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+    background: color-mix(in oklab, var(--accent) 14%, transparent); color: var(--accent); }
+  .sp-donate__heart svg { width: 24px; height: 24px; }
+  .sp-donate__amount { font-size: var(--t-h3); font-weight: 500; line-height: 1.2; margin-top: var(--s-2); }
+  .sp-donate__panel form { width: 100%; margin-top: var(--s-2); }
+  .sp-donate__btn { width: 100%; height: 56px; font-size: var(--t-lead); }
+
+  /* where the money goes: three open columns under a rule, no boxes */
+  .sp-donate__block { margin-top: var(--s-9); }
+  .sp-donate__block h2 { font-size: var(--t-h3); margin-bottom: var(--s-6); }
+  .sp-donate__where { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-7); list-style: none; padding: 0; margin: 0; }
+  .sp-donate__where li { display: grid; align-content: start; gap: var(--s-2); padding-top: var(--s-5); border-top: 1px solid var(--line-strong); }
+  .sp-donate__n { font: 500 var(--t-small)/1 var(--font-mono); color: var(--accent); margin-bottom: var(--s-2); }
+  .sp-donate__where h3 { font-size: var(--t-card); font-weight: 500; }
+  .sp-donate__where p { color: var(--muted); }
+
+  .sp-donate__other { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--card-gap, var(--s-5)); }
+  .sp-donate__other .card { display: grid; grid-template-rows: auto 1fr auto; justify-items: start; gap: var(--s-3); }
+  .sp-donate__other .card > .btn { margin-top: var(--s-4); }
+
+  .sp-donate__thanks { margin-top: var(--s-9); font-size: var(--t-lead); color: var(--muted); }
+
+  @media (max-width: 899px) {
+    .sp-donate__hero { grid-template-columns: 1fr; gap: var(--s-7); padding-bottom: var(--s-8); }
+    .sp-donate__where, .sp-donate__other { grid-template-columns: 1fr; }
+    .sp-donate__where { gap: var(--s-6); }
+    .sp-donate__block { margin-top: var(--s-8); }
+  }
+  @media (max-width: 639px) {
+    .sp-donate__panel { padding: var(--s-6); }
+    .sp-donate__thanks { margin-top: var(--s-8); }
+  }
 </style>

@@ -202,7 +202,8 @@ const en = {
     title: 'Donate to SlidePilot',
     lead: 'SlidePilot is built in spare time and is open source. If it helps you in front of an audience, a donation keeps it going and keeps the Mac version free for everyone.',
     button: 'Donate with PayPal',
-    secure: 'PayPal opens to finish the donation. Any amount helps.',
+    amount: 'Any amount helps',
+    secure: 'PayPal opens to finish the donation.',
     whereTitle: 'Where your donation goes',
     where: [
       { title: 'Development', text: 'New features, fixes and updates for new versions of macOS, iPadOS and iOS.' },

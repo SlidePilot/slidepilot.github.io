@@ -203,7 +203,8 @@ const fr: Dict = {
     title: 'Faire un don à SlidePilot',
     lead: 'SlidePilot est développé sur du temps libre et est open source. S’il vous aide devant un public, un don le fait vivre et garde la version Mac gratuite pour tous.',
     button: 'Faire un don avec PayPal',
-    secure: 'PayPal s’ouvre pour finaliser le don. Tout montant aide.',
+    amount: 'Chaque montant compte',
+    secure: 'PayPal s’ouvre pour finaliser le don.',
     whereTitle: 'À quoi sert votre don',
     where: [
       { title: 'Développement', text: 'Nouvelles fonctions, corrections et mises à jour pour les nouvelles versions de macOS, iPadOS et iOS.' },

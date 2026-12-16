@@ -203,7 +203,8 @@ const de: Dict = {
     title: 'Für SlidePilot spenden',
     lead: 'SlidePilot entsteht in der Freizeit und ist Open Source. Wenn dir die App vor Publikum hilft, hält eine Spende sie am Leben und die Mac-Version für alle kostenlos.',
     button: 'Mit PayPal spenden',
-    secure: 'PayPal öffnet sich, um die Spende abzuschließen. Jeder Betrag hilft.',
+    amount: 'Jeder Betrag hilft',
+    secure: 'PayPal öffnet sich, um die Spende abzuschließen.',
     whereTitle: 'Wohin deine Spende geht',
     where: [
       { title: 'Entwicklung', text: 'Neue Funktionen, Fehlerbehebungen und Updates für neue Versionen von macOS, iPadOS und iOS.' },
