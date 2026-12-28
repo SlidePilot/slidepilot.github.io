@@ -823,11 +823,11 @@ html:not([data-tone="dark"]) :is(.frame--cta, .frame--lit, .footer--statement) {
 /* ---------------------------------------------------------------- lists, quote, steps */
 .checks { display: grid; gap: var(--s-3); }
 .checks li { display: grid; grid-template-columns: 20px 1fr; gap: var(--s-3); align-items: start; }
-.checks li::before {
-  content: ""; width: 20px; height: 20px; margin-top: 2px; background: var(--action);
-  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cmask id='m'%3E%3Crect width='20' height='20' fill='white'/%3E%3Cpath d='M6 10.2l2.6 2.6L14 7.4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/mask%3E%3Ccircle cx='10' cy='10' r='10' mask='url(%23m)'/%3E%3C/svg%3E") center / 20px no-repeat;
-          mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cmask id='m'%3E%3Crect width='20' height='20' fill='white'/%3E%3Cpath d='M6 10.2l2.6 2.6L14 7.4' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/mask%3E%3Ccircle cx='10' cy='10' r='10' mask='url(%23m)'/%3E%3C/svg%3E") center / 20px no-repeat;
-}
+/* a tinted disc (::before) with the tick in the accent on it (::after). The tick is a plain stroke used as a mask:
+   Safari drops a <mask> inside a mask image, which left full blue dots without a tick */
+.checks li::before, .checks li::after { content: ""; grid-area: 1 / 1; width: 20px; height: 20px; margin-top: 2px; }
+.checks li::before { border-radius: 50%; background: color-mix(in oklab, var(--accent) 14%, transparent); }
+.checks li::after { background: var(--accent); -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.4l2.7 2.7L14 7.5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 20px no-repeat; mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M6 10.4l2.7 2.7L14 7.5' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 20px no-repeat; }
 .quote blockquote { font-family: var(--font-display); font-weight: var(--display-weight); font-size: var(--t-h3);
                     line-height: 1.3; letter-spacing: var(--display-tracking); text-wrap: pretty; }
 /* cards.css styles .quote as quote text; who said it stays in the text face */

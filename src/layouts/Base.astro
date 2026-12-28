@@ -109,7 +109,7 @@ const m = d.nav.menuItems;
   --display-tracking-xl: -0.04em;
   --display-stretch: 104%;
   --ly-scale: 0.96;
-  /* the white sheets (the pairing card) and the grey inside them */
+  /* the white sheets (the feature pictures) and the grey inside them */
   --sp-sheet: #ffffff; --sp-sheet-2: #f6f7f9; --sp-lead: #485060;
 }
 /* dark mode follows the system: a near-black cool ground, the logo's blue lifted so links read on it,
@@ -132,7 +132,7 @@ const m = d.nav.menuItems;
   /* The colour plan, three roles:
      - neutrals (ink, muted, the grey ground, white sheets) carry the words and the app's own screens;
      - blue, the logo's #0057f0 (--accent), is what you can do or what is on: the App Store button, links,
-       the picked feature, an open question, focus rings, marked code lines, the pairing code;
+       the picked feature, an open question, focus rings, marked code lines;
      - sand is warmth in the picture layer only: the low ground of the hero's relief and its grain. It never
        fills a button, card or panel, so it never pulls the eye from the blue. */
   --sand: #e9dcc6; --sand-soft: #f3ece0; }
@@ -162,8 +162,9 @@ footer.closing > .wrap { height: auto; }
                   <p class="t-label">{d.nav.groupStage}</p>
                   <a href={at('features')}>{m.drawing[0]}<span>{m.drawing[1]}</span></a>
                   <a href={at('features')}>{m.timer[0]}<span>{m.timer[1]}</span></a>
-                  <a href={at('features')}>{m.pointer[0]}<span>{m.pointer[1]}</span></a>
-                  <a href={at('features')}>{m.curtain[0]}<span>{m.curtain[1]}</span></a>
+                  <a href={at('features')}>{m.freeze[0]}<span>{m.freeze[1]}</span></a>
+                  <a href={at('features')}>{m.overview[0]}<span>{m.overview[1]}</span></a>
+                  <a href={at('features')}>{m.icloud[0]}<span>{m.icloud[1]}</span></a>
                 </div>
                 <div class="menu-col span-3">
                   <p class="t-label">{d.nav.groupLatex}</p>

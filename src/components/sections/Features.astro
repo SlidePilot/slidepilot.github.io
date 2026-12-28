@@ -1,24 +1,16 @@
 ---
-import { Image } from 'astro:assets';
-import { screen } from '../screens';
+import Slide from '../Slide.astro';
 import type { Locale } from '../../i18n';
 import type { Dict } from '../../i18n/en';
 interface Props { d: Dict; locale: Locale }
 const { d, locale } = Astro.props;
 const f = d.features;
-// the other slides of the same Kepler deck the screenshots show, in the page's language
-const deck: Record<Locale, Record<number, string>> = {
-  en: { 1: 'Kepler’s laws', 2: 'First law', 5: 'Why it matters', 6: 'Questions' },
-  de: { 1: 'Keplers Gesetze', 2: 'Erstes Gesetz', 5: 'Warum es zählt', 6: 'Fragen' },
-  fr: { 1: 'Lois de Kepler', 2: 'Première loi', 5: 'Pourquoi ça compte', 6: 'Questions' },
-};
-const titles = deck[locale];
 const items = [
   { id: 'drawing', ...f.drawing },
   { id: 'timer', ...f.timer },
-  { id: 'pointer', ...f.pointer },
-  { id: 'curtain', ...f.curtain },
+  { id: 'freeze', ...f.freeze },
   { id: 'overview', ...f.overview },
+  { id: 'icloud', ...f.icloud },
 ];
 ---
 <!-- one list, one preview: every tool weighs the same; on a desktop the picked tool shows in the frame at the
@@ -42,38 +34,59 @@ const items = [
             </div>
             <div class="sp-feat__visual" id={`feat-${it.id}`}>
               {it.id === 'drawing' && (
-                <div class="sp-screen">
-                  <Image src={screen('drawing', locale)} alt={f.drawing.alt} widths={[600, 900, 1300]} sizes="(max-width: 1023px) 92vw, 680px" loading="lazy" />
+                <div class="sp-draw" role="img" aria-label={f.drawing.alt}>
+                  <div class="sp-sheet"><Slide n={3} locale={locale} sizes="(max-width: 1023px) 86vw, 600px" marker ring pointer /></div>
+                  <span class="sp-pens" aria-hidden="true">
+                    {['#12151b', '#ffffff', '#0a6cff', '#22a652', '#d6246e', '#f08a00'].map((c) => <i style={`background:${c}`} />)}
+                    <b></b>
+                  </span>
                 </div>
               )}
               {it.id === 'timer' && (
-                <div class="sp-timer" role="img" aria-label={`${f.timer.label} 02:00`}>
-                  <span class="sp-timer__label">{f.timer.label}</span>
-                  <span class="sp-timer__time">00:02:00</span>
+                <div class="sp-timer" role="img" aria-label={f.timer.alt}>
+                  <span class="sp-timer__col"><span class="sp-timer__label">{f.timer.label}</span><span class="sp-timer__time">00:43:00</span></span>
+                  <span class="sp-timer__col"><span class="sp-timer__label">{f.timer.clock}</span><span class="sp-timer__time">10:47</span></span>
                   <span class="sp-timer__bar" aria-hidden="true"><i></i></span>
-                  <span class="sp-timer__warn"><span class="sp-dot" aria-hidden="true"></span>{f.timer.warn}</span>
+                  <span class="sp-timer__end"><span class="sp-dot" aria-hidden="true"></span>{f.timer.end}</span>
                 </div>
               )}
-              {it.id === 'pointer' && (
-                <div class="sp-slide">
-                  <Image src={screen('slide-current', locale)} alt={f.pointer.alt} widths={[440, 880, 1300]} sizes="(max-width: 1023px) 92vw, 600px" loading="lazy" />
-                  <span class="sp-pointer" aria-hidden="true"></span>
-                </div>
-              )}
-              {it.id === 'curtain' && (
-                <div class="sp-curtain" role="img" aria-label={f.curtain.label}>
-                  <span class="sp-curtain__chip"><span class="sp-curtain__sq" aria-hidden="true"></span>{f.curtain.label}</span>
+              {it.id === 'freeze' && (
+                <div class="sp-freeze" role="img" aria-label={f.freeze.alt}>
+                  <div class="sp-freeze__aud">
+                    <span class="sp-freeze__cap">{f.freeze.audience}
+                      <span class="sp-freeze__chip"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1.5v13M2.4 4.75l11.2 6.5M13.6 4.75L2.4 11.25M6.2 2.6L8 4.3l1.8-1.7M6.2 13.4L8 11.7l1.8 1.7" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round" /></svg>{f.freeze.frozen}</span>
+                    </span>
+                    <div class="sp-sheet"><Slide n={3} locale={locale} sizes="(max-width: 1023px) 60vw, 420px" /></div>
+                  </div>
+                  <div class="sp-freeze__you">
+                    <span class="sp-freeze__cap">{f.freeze.you}</span>
+                    <div class="sp-sheet"><Slide n={4} locale={locale} sizes="(max-width: 1023px) 60vw, 420px" /></div>
+                  </div>
                 </div>
               )}
               {it.id === 'overview' && (
-                <div class="sp-thumbs" role="img" aria-label={f.overview.alt}>
-                  {[1, 2, 3, 4, 5, 6].map((n) => (
-                    <span class:list={['sp-thumb', { 'is-on': n === 3 }]}>
-                      {n === 3 && <Image src={screen('slide-current', locale)} alt="" widths={[240, 480]} sizes="200px" loading="lazy" />}
-                      {n === 4 && <Image src={screen('slide-next', locale)} alt="" widths={[240, 480]} sizes="200px" loading="lazy" />}
-                      {n !== 3 && n !== 4 && <span class="sp-thumb__blank" aria-hidden="true">{titles[n]}</span>}
-                      <small>{n}</small>
-                    </span>
+                <div class="sp-find" role="img" aria-label={f.overview.alt}>
+                  <span class="sp-find__field"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M7 12A5 5 0 1 0 7 2a5 5 0 0 0 0 10zM10.8 10.8L14 14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" /></svg>
+                    <span>{f.overview.query}</span><small>{f.overview.count}</small></span>
+                  <div class="sp-thumbs">
+                    {[1, 2, 3, 4].map((n) => (
+                      <span class:list={['sp-thumb', { 'is-on': n === 3 }]}>
+                        <span class="sp-sheet"><Slide n={n} locale={locale} sizes="(max-width: 1023px) 42vw, 280px" /></span>
+                        <small>{n}</small>
+                      </span>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {it.id === 'icloud' && (
+                <div class="sp-cloud" role="img" aria-label={f.icloud.alt}>
+                  {['mac', 'ipad'].map((dev) => (
+                    <div class={`sp-dev sp-dev--${dev}`}>
+                      <div class="sp-dev__screen">
+                        <Slide n={3} locale={locale} sizes="(max-width: 1023px) 60vw, 420px" ring />
+                        <span class="sp-dev__note">{f.icloud.note}</span>
+                      </div>
+                    </div>
                   ))}
                 </div>
               )}
@@ -175,40 +188,66 @@ const items = [
   @media (max-width: 1023px) {
     .sp-feat__list { gap: var(--s-6); }
     .sp-feat__btn { padding: 0; } .sp-feat__t button { cursor: default; }
-    .sp-feat__visual { margin-top: var(--s-4); aspect-ratio: 16 / 10; }
+    .sp-feat__visual { margin-top: var(--s-4); padding: 24px 0; }
   }
   @media (prefers-reduced-motion: reduce) { .sp-feat__visual { transition: none !important; } }
 
   /* the pictures (page CSS inside the visual) */
-  .sp-screen { width: 100%; height: 100%; display: grid; place-items: center; padding: 20px; box-sizing: border-box; }
-  .sp-screen :global(img) { display: block; width: 100%; height: 100%; object-fit: contain; }
+  .sp-sheet { display: block; border: 1px solid rgba(18,21,27,.14); border-radius: 6px; overflow: hidden; }
 
-  .sp-timer { display: grid; gap: 12px; width: min(360px, 80%); padding: 24px 26px 26px; border-radius: 16px; background: #0b0c0f; color: #f2f4f7; box-sizing: border-box; }
+  .sp-draw { width: 86%; display: grid; gap: 20px; justify-items: center; }
+  .sp-draw .sp-sheet { width: 100%; box-sizing: border-box; }
+  .sp-pens { display: inline-flex; align-items: center; gap: 10px; padding: 9px 14px; border-radius: 999px; background: var(--sp-sheet-2); border: 1px solid var(--line); }
+  .sp-pens i { width: 16px; height: 16px; border-radius: 50%; box-shadow: inset 0 0 0 1px rgba(128,136,150,.45); }
+  .sp-pens b { width: 30px; height: 12px; margin-left: 4px; border-radius: 4px; background: #ffd60a; box-shadow: 0 0 0 2px var(--sp-sheet-2), 0 0 0 4px var(--accent); }
+
+  .sp-timer { display: grid; grid-template-columns: auto auto; justify-content: space-between; gap: 18px 24px; width: min(500px, 86%); padding: 26px 28px; border-radius: 16px; background: #0b0c0f; color: #f2f4f7; box-sizing: border-box; }
+  .sp-timer__col { display: grid; gap: 10px; }
   .sp-timer__label { font-size: 13px; color: #9aa1ad; }
-  .sp-timer__time { font: 500 56px/1 var(--font-mono); letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
-  .sp-timer__bar { height: 4px; border-radius: 4px; background: rgba(255,255,255,.14); overflow: hidden; }
-  .sp-timer__bar i { display: block; width: 33%; height: 100%; background: #ff9f0a; border-radius: 4px; }
-  .sp-timer__warn { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #ffcf80; }
-  .sp-dot { width: 7px; height: 7px; border-radius: 50%; background: #ff9f0a; }
+  .sp-timer__time { font: 500 50px/1 var(--font-mono); letter-spacing: -0.03em; font-variant-numeric: tabular-nums; }
+  .sp-timer__bar { grid-column: 1 / -1; height: 4px; border-radius: 4px; background: rgba(255,255,255,.14); overflow: hidden; }
+  .sp-timer__bar i { display: block; width: 52%; height: 100%; background: #5b9bff; border-radius: 4px; }
+  .sp-timer__end { grid-column: 1 / -1; display: inline-flex; align-items: center; gap: 8px; font-size: 14px; }
+  .sp-dot { width: 7px; height: 7px; border-radius: 50%; background: #5b9bff; }
 
-  .sp-slide { position: relative; width: 86%; border: 1px solid rgba(18,21,27,.12); border-radius: 6px; overflow: hidden; }
-  .sp-slide :global(img) { display: block; width: 100%; height: auto; }
-  /* the pointer sits on the Sun of the orbit drawing */
-  .sp-pointer { position: absolute; left: 33.2%; top: 44.9%; width: 26px; height: 26px; margin: -13px 0 0 -13px; border-radius: 50%;
-    background: rgba(230, 30, 40, .85); box-shadow: 0 0 0 7px rgba(230, 30, 40, .22), 0 0 22px 6px rgba(230, 30, 40, .35); }
+  /* freeze: the audience's screen stays behind, the presenter's own slide is already one further */
+  .sp-freeze { width: 88%; display: grid; grid-template-columns: repeat(12, 1fr); }
+  .sp-freeze__aud { grid-column: 1 / 9; }
+  .sp-freeze__you { grid-column: 4 / 13; margin-top: -9%; position: relative; }
+  .sp-freeze__cap { display: flex; align-items: center; gap: 10px; min-height: 26px; margin-bottom: 8px; font-size: 14px; font-weight: 500; }
+  .sp-freeze__you .sp-freeze__cap { position: absolute; top: 100%; right: 0; margin: 8px 0 0; }
+  .sp-freeze__chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; font-size: 13px; color: var(--accent); background: color-mix(in oklab, var(--accent) 12%, transparent); }
+  .sp-freeze__chip svg { width: 13px; height: 13px; }
+  .sp-freeze__aud .sp-sheet { filter: saturate(.55) brightness(.94); }
+  .sp-freeze__you .sp-sheet { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 20px 40px -20px rgba(18,21,27,.45); }
 
-  .sp-curtain { width: 86%; aspect-ratio: 16 / 9; border-radius: 6px; background: #050608; display: flex; align-items: flex-end; padding: 16px; box-sizing: border-box; }
-  .sp-curtain__chip { display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: #e8eaee; padding: 6px 10px; border-radius: 999px; background: rgba(255,255,255,.1); }
-  .sp-curtain__sq { width: 12px; height: 9px; border-radius: 2px; background: #e8eaee; }
-
-  .sp-thumbs { width: 86%; display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px; }
-  .sp-thumb { display: grid; gap: 4px; justify-items: center; font-size: 12px; color: var(--muted); }
-  .sp-thumb :global(img), .sp-thumb__blank { display: block; width: 100%; aspect-ratio: 16 / 9; border-radius: 4px; border: 1px solid rgba(18,21,27,.12); background: #fff; box-sizing: border-box; }
-  .sp-thumb.is-on :global(img) { outline: 2px solid var(--accent); outline-offset: 1px; }
+  .sp-find { width: 86%; display: grid; gap: 18px; }
+  .sp-find__field { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-radius: 10px; font-size: 15px; background: var(--sp-sheet-2); border: 1px solid var(--line); }
+  .sp-find__field svg { width: 16px; height: 16px; color: var(--muted); }
+  .sp-find__field small { margin-left: auto; font-size: 13px; color: var(--muted); }
+  .sp-thumbs { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px 16px; }
+  .sp-thumb { display: grid; gap: 4px; text-align: center; font-size: 12px; color: var(--muted); }
+  .sp-thumb.is-on .sp-sheet { outline: 2px solid var(--accent); outline-offset: 1px; }
   .sp-thumb.is-on small { color: var(--accent); font-weight: 500; }
-  .sp-thumb__blank { padding: 6px 7px; font: 400 11px/1.25 "Latin Modern Sans", "CMU Sans Serif", system-ui, sans-serif; color: #0a5bd3; text-align: left; overflow: hidden; }
+
+  .sp-cloud { width: 88%; display: grid; grid-template-columns: repeat(12, 1fr); align-items: end; }
+  .sp-dev__screen { overflow: hidden; background: #fff; }
+  .sp-dev__note { display: block; padding: 10px 12px; font-size: 13px; line-height: 1.4; color: #eef0f4; background: #1b1e24; }
+  .sp-dev--mac { grid-area: 1 / 1 / 2 / 11; padding-bottom: 12%; }
+  .sp-dev--mac .sp-dev__screen { border: 7px solid #15171c; border-radius: 12px 12px 0 0; }
+  .sp-dev--mac::after { content: ""; display: block; height: 10px; margin: 0 -4%; border-radius: 2px 2px 10px 10px; background: linear-gradient(#c9ced7, #a5acb8); }
+  .sp-dev--ipad { grid-area: 1 / 7 / 2 / 13; z-index: 1; }
+  .sp-dev--ipad .sp-dev__screen { border: 8px solid #15171c; border-radius: 16px; box-shadow: 0 0 0 1px rgba(255,255,255,.18), 0 20px 40px -16px rgba(18,21,27,.5); }
+  .sp-dev--ipad .sp-dev__note { font-size: 12px; }
+  /* the frame follows its content here, so the caption under the lower slide needs its own room */
+  @media (max-width: 1023px) { .sp-freeze { padding-bottom: 30px; } }
   @media (max-width: 639px) {
-    .sp-timer__time { font-size: 40px; }
-    .sp-thumbs { gap: 8px; } .sp-thumb__blank { font-size: 9px; padding: 4px; }
+    .sp-draw { gap: 10px; } .sp-pens { padding: 5px 10px; gap: 7px; } .sp-pens i { width: 12px; height: 12px; } .sp-pens b { width: 22px; height: 9px; }
+    .sp-timer { padding: 18px; gap: 14px; } .sp-timer__time { font-size: 30px; }
+    .sp-freeze__cap { font-size: 12px; margin-bottom: 4px; min-height: 20px; } .sp-freeze__chip { font-size: 11px; padding: 2px 8px; }
+    .sp-freeze__you .sp-freeze__cap { margin-top: 4px; }
+    .sp-find { gap: 10px; } .sp-find__field { padding: 5px 10px; font-size: 13px; } .sp-thumbs { gap: 4px 10px; } .sp-thumb { gap: 0; font-size: 11px; }
+    .sp-dev--mac .sp-dev__screen { border-width: 4px; } .sp-dev--ipad .sp-dev__screen { border-width: 5px; border-radius: 10px; }
+    .sp-dev__note, .sp-dev--ipad .sp-dev__note { padding: 5px 7px; font-size: 9px; }
   }
 </style>

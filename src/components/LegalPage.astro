@@ -9,13 +9,14 @@ const d = t(locale);
 const files = import.meta.glob<{ Content: any }>('../content/legal/*.md', { eager: true });
 const { Content } = files[`../content/legal/${doc}.${locale}.md`];
 const title = d.legal[doc];
+const updated = new Date(doc === 'imprint' ? '2026-11-26' : '2026-12-28').toLocaleDateString(locale === 'en' ? 'en-US' : locale, { dateStyle: 'long', timeZone: 'UTC' });
 ---
 <Base locale={locale} page={doc} title={`${title} – SlidePilot`} description={title}>
   <article class="sp-page">
     <div class="wrap">
       <header class="sp-page__head">
         <h1>{title}</h1>
-        <p class="t-small muted">{d.legal.updated}: {locale === 'de' ? '26. November 2026' : locale === 'fr' ? '26 novembre 2026' : 'November 26, 2026'}</p>
+        <p class="t-small muted">{d.legal.updated}: {updated}</p>
         {locale !== 'de' && (
           <p class="sp-note">{d.legal.translationNote} <a class="link" href={path('de', doc)} hreflang="de">{d.legal.germanVersion}</a></p>
         )}
