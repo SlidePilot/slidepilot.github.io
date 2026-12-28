@@ -1,0 +1,35 @@
+---
+// A slide of the Kepler deck the screenshots show, with the presenter's marks on top.
+// The pages come from Fixtures/store-<lang>.pdf in the app's repository, 1280 x 720 pixels each.
+import { Image } from 'astro:assets';
+import { screen } from './screens';
+import type { Locale } from '../i18n';
+interface Props { n: number; locale: Locale; sizes: string; ring?: boolean; marker?: boolean; pointer?: boolean; live?: boolean }
+const { n, locale, sizes, ring, marker, pointer, live } = Astro.props;
+// where "equal areas" stands in the title of slide 3
+const words: Record<Locale, [number, number]> = { en: [235, 422], de: [296, 551], fr: [276, 466] };
+const [x1, x2] = words[locale];
+---
+<span class="sp-sl">
+  <Image src={screen(`slide-${n}`, locale)} alt="" widths={[320, 640, 1280]} sizes={sizes} loading="lazy" />
+  {(ring || marker || pointer) && (
+    <svg viewBox="0 0 1280 720" aria-hidden="true">
+      {marker && <path class="sp-sl__marker" d={`M${x1 + 14} 48 L${x2 - 14} 46`} />}
+      {ring && <path class:list={['sp-sl__ring', { 'is-live': live }]} pathLength="1" d="M706 478 C650 458 556 474 550 514 C545 556 618 566 668 558 C722 549 744 520 722 494 C708 478 676 470 640 472" />}
+      {pointer && <g><circle cx="429" cy="324" r="40" fill="#e61e28" opacity=".22" /><circle cx="429" cy="324" r="22" fill="#e61e28" opacity=".9" /></g>}
+    </svg>
+  )}
+</span>
+
+<style>
+  .sp-sl { position: relative; display: block; width: 100%; aspect-ratio: 16 / 9; background: #fff; overflow: hidden; }
+  .sp-sl :global(img) { display: block; width: 100%; height: 100%; }
+  .sp-sl svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .sp-sl path { fill: none; stroke-linecap: round; stroke-linejoin: round; }
+  .sp-sl__marker { stroke: #ffd60a; stroke-width: 46; opacity: .55; mix-blend-mode: multiply; }
+  .sp-sl__ring { stroke: #d6246e; stroke-width: 7; }
+  /* drawn live: every slide with this mark on the page runs in step */
+  .sp-sl__ring.is-live { stroke-dasharray: 1 1; animation: sp-draw 6s ease-in-out infinite; }
+  @keyframes sp-draw { 0%, 8% { stroke-dashoffset: 1; opacity: 1; } 34%, 88% { stroke-dashoffset: 0; opacity: 1; } 96%, 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .sp-sl__ring.is-live { animation: none; } }
+</style>

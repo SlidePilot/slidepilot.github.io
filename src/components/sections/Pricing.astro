@@ -7,8 +7,8 @@ interface Props { d: Dict; locale: Locale }
 const { d, locale } = Astro.props;
 const p = d.pricing;
 ---
-<!-- the head across the row, then three cards: what every version has (and the donation), the App Store
-     plan (featured, the page's main action) and GitHub (a quiet text link, never a second button) -->
+<!-- the head across the row, then the two ways to get the app as cards: the App Store (featured, the page's
+     main action) and GitHub (a quiet text link, never a second button). What both have stands below, without a card -->
 <section class="section" id="pricing" style="--hm: 2" aria-labelledby="pricing-h">
   <div class="wrap">
     <div class="section-head">
@@ -16,14 +16,7 @@ const p = d.pricing;
       <p class="t-lead">{p.grey}</p>
     </div>
     <div class="grid">
-      <article class="card card--plan span-4 m-nolift">
-        <h3>{p.includesTitle}</h3>
-        <ul class="checks">
-          {p.includes.map((i) => <li>{i}</li>)}
-        </ul>
-        <a class="btn btn--secondary sp-donate" href={path(locale, 'donate')}>{p.donate}</a>
-      </article>
-      <article class="card card--plan is-featured span-4 m-nolift">
+      <article class="card card--plan is-featured span-6 m-nolift">
         <div class="sp-plan">
           <img class="ic ic-40 ic-ink" src="/assets/icons/app-store.svg" alt="" width="40" height="40" />
           <h3>{p.appStore.name}</h3>
@@ -36,7 +29,7 @@ const p = d.pricing;
           {p.appStore.items.map((i) => <li>{i}</li>)}
         </ul>
       </article>
-      <article class="card card--plan span-4 m-nolift">
+      <article class="card card--plan span-6 m-nolift">
         <div class="sp-plan">
           <img class="ic ic-40 ic-ink" src="/assets/icons/github.svg" alt="" width="40" height="39" />
           <h3>{p.github.name}</h3>
@@ -49,6 +42,15 @@ const p = d.pricing;
         </ul>
       </article>
     </div>
+    <div class="sp-both">
+      <div>
+        <h3>{p.includesTitle}</h3>
+        <ul class="checks">
+          {p.includes.map((i) => <li>{i}</li>)}
+        </ul>
+      </div>
+      <a class="btn btn--secondary" href={path(locale, 'donate')}>{p.donate}</a>
+    </div>
   </div>
 </section>
 
@@ -58,8 +60,13 @@ const p = d.pricing;
   .sp-plan { display: flex; align-items: center; gap: var(--s-3); }
   .sp-plan h3 { margin: 0; }
   .sp-plan .badge { margin-left: auto; }
-  /* the donation closes the first card, at the foot like the plans' lists */
-  .sp-donate { margin-top: auto; }
+  /* what both versions have: open on the ground, so it does not read as a third way to get the app */
+  .sp-both { display: flex; align-items: center; justify-content: space-between; gap: var(--s-6); margin-top: var(--s-6); }
+  .sp-both h3 { margin: 0 0 var(--s-4); font: 500 var(--t-body)/1.4 var(--font-text); letter-spacing: 0; }
+  .sp-both .checks { display: flex; flex-wrap: wrap; gap: var(--s-3) var(--s-6); }
+  .sp-both .btn { flex: none; }
+  @media (max-width: 1199px) { .sp-both { flex-direction: column; align-items: flex-start; } }
+  @media (max-width: 639px) { .sp-both .checks { display: grid; } .sp-both .btn { width: 100%; } }
   /* GitHub stays the quiet way in: a text link where the App Store card has its button, same height */
   .sp-quiet { min-height: var(--btn-h, 44px); align-self: start; }
 </style>
